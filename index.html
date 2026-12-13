@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#FFFFFF" />
+<title>90바이크 쇼룸 | 90 BIKE MOTORS · 양산 평산동</title>
+<meta name="description" content="90바이크 모터스(양산 평산동) 24시 온라인 쇼룸 · 수리·경정비·매입/판매·보험처리·출장수리 · 010-7907-7707" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="90바이크 쇼룸 · 90 BIKE MOTORS" />
+<meta property="og:description" content="양산 평산동 90바이크 매물을 24시간 쇼룸에서 · 010-7907-7707" />
+<meta property="og:image" content="https://nowave1004.github.io/90bike-showroom/90bike-sign.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #FFFFFF;
+    --bg2: #F6F7F9;
+    --bg3: #FAFBFC;
+    --ink: #111315;
+    --ink2: #2C3136;
+    --mid: #4B5563;
+    --sub: #6B7280;
+    --dim: #9CA3AF;
+    --line: #E5E7EB;
+    --hair: #F1F3F5;
+    --green: #0B7A5D;
+    --amber: #8A6215;
+    --amber-bg: #FFF8EC;
+    --amber-line: #EFE0C4;
+    --r: 14px;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    --disp: 'Barlow Condensed', 'Pretendard', sans-serif;
+    --mono: 'JetBrains Mono', 'Pretendard', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  html { background: var(--bg); }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: #EDEFF2;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+  }
+  button { font-family: inherit; cursor: pointer; }
+  a { color: inherit; }
+  .wrap { max-width: 560px; margin: 0 auto; background: var(--bg); min-height: 100vh; overflow: hidden; }
+
+  /* ══════════════════════ 1. 입장 게이트 (다크 스튜디오) ══════════════════════ */
+  .gate {
+    position: fixed; inset: 0; z-index: 950;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: radial-gradient(120% 80% at 50% 32%, #1C1F23 0%, #0C0D0F 58%, #070809 100%);
+    color: #fff;
+    transition: opacity .5s ease, visibility .5s ease;
+    overflow: hidden;
+  }
+  .gate.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  .gate::after {
+    content: ""; position: absolute; left: 50%; top: 38%;
+    width: 520px; height: 520px; margin: -260px 0 0 -260px;
+    background: radial-gradient(circle, rgba(255,255,255,.09), rgba(255,255,255,0) 62%);
+    pointer-events: none;
+  }
+  .gate-in { position: relative; z-index: 2; padding: 0 30px; text-align: center; width: 100%; max-width: 360px; }
+  .gate-eyebrow {
+    font-family: var(--disp); font-size: 10.5px; font-weight: 700;
+    letter-spacing: .28em; color: rgba(255,255,255,.42); text-transform: uppercase;
+  }
+  .gate-mark { width: 68px; height: 68px; margin: 24px auto 16px; color: #fff; }
+  .gate-mark svg { width: 100%; height: 100%; display: block; }
+  .ci-mark svg { display: block; width: 100%; height: 100%; }
+  .gate-word {
+    margin: 0; font-family: var(--disp); font-weight: 800;
+    font-size: 31px; line-height: 1; letter-spacing: .07em; color: #fff; white-space: nowrap;
+  }
+  .gate-sub { margin: 10px 0 0; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; color: rgba(255,255,255,.5); }
+  .gate-enter {
+    width: 100%; margin: 32px 0 0; padding: 15px 18px;
+    border: 0; border-radius: 13px;
+    background: #fff; color: #0C0D0F;
+    font-size: 15px; font-weight: 800; letter-spacing: 0;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 16px 34px -16px rgba(0,0,0,.9);
+  }
+  .gate-enter:active { transform: translateY(1px); }
+  .gate-enter .tri { font-size: 10px; transform: translateY(-0.5px); }
+  .gate-note { margin: 12px 0 0; font-size: 10.5px; font-weight: 500; color: rgba(255,255,255,.34); letter-spacing: 0; }
+
+  /* ══════════════════════ 2. CF 인트로 ══════════════════════ */
+  .cine {
+    position: fixed; inset: 0; z-index: 940; display: none;
+    background: #060708;
+  }
+  .cine.on { display: block; }
+  .cine-film {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; align-items: center; justify-content: center; background: #060708;
+    opacity: 1; transition: opacity .65s ease;
+  }
+  /* 5.28초 — 영상 레이어만 0.65초 동안 걷어 내고, 바로 아래 깔린 엔딩 대문을 드러낸다 */
+  .cine-film.gone { opacity: 0; pointer-events: none; }
+  .cine-video { display: block; width: 100%; height: 100%; object-fit: cover; background: #060708; }
+  @media (min-aspect-ratio: 3/4) { .cine-video { object-fit: contain; } }
+  .cine-skip {
+    position: absolute; z-index: 5; top: calc(13px + env(safe-area-inset-top)); right: 14px;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 7px 12px 7px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.30);
+    -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+    color: rgba(255,255,255,.95);
+    font-family: var(--disp); font-size: 11.5px; font-weight: 700;
+    letter-spacing: .13em; line-height: 1; text-transform: uppercase;
+    box-shadow: 0 6px 18px -10px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.16);
+  }
+  .cine-skip .chev { font-family: var(--sans); letter-spacing: 0; font-size: 13px; line-height: 1; transform: translateY(-.5px); }
+  .cine-skip.hidden { display: none; }
+  .cine-loading {
+    position: absolute; inset: 0; display: none; place-items: center;
+    background: #060708; z-index: 3;
+  }
+  .cine-loading.on { display: grid; }
+  .cine-loading span {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.18); border-top-color: rgba(255,255,255,.8);
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ══════════ CF 엔딩 대문 — 가게 간판 + 버튼 하나 ══════════ */
+  .cine-end {
+    position: absolute; inset: 0; z-index: 1;
+    display: none; flex-direction: column;
+    background: #0A0B0D; overflow-y: auto; overscroll-behavior: contain;
+  }
+  .cine-end.show { display: flex; }
+  .ce-photo { position: relative; flex: 1 1 auto; min-height: 44vh; overflow: hidden; background: #0A0B0D; }
+  .ce-bg {
+    position: absolute; inset: -24px; z-index: 0;
+    background: url('90bike-sign-blur.jpg') center 45% / cover no-repeat;
+    transform: scale(1.06); filter: blur(6px) saturate(.9) brightness(.75);
+  }
+  .ce-photo img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; display: block; animation: ceZoom 7s ease-out both; }
+  @keyframes ceZoom { from { transform: scale(1.05); } to { transform: scale(1); } }
+  .ce-photo::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 120px; z-index: 2;
+    background: linear-gradient(180deg, rgba(10,11,13,0) 0%, #0A0B0D 92%);
+  }
+  .ce-body {
+    position: relative; flex: 0 0 auto; width: 100%; max-width: 560px;
+    margin: 0 auto; padding: 2px 22px calc(24px + env(safe-area-inset-bottom));
+    text-align: center; background: #0A0B0D;
+  }
+  .cine-end.show .ce-kicker { animation: ceUp .5s ease both .04s; }
+  .cine-end.show .ce-title { animation: ceUp .55s ease both .1s; }
+  .cine-end.show .ce-meta { animation: ceUp .55s ease both .18s; }
+  .cine-end.show .ce-cta { animation: ceUp .55s cubic-bezier(.22,1,.36,1) both .3s; }
+  @keyframes ceUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .ce-kicker { font-size: 10px; font-weight: 700; letter-spacing: .22em; color: rgba(255,255,255,.46); text-transform: uppercase; }
+  .ce-mark { width: 54px; height: 54px; margin: 0 auto 12px; color: #fff; }
+  .ce-mark svg { display: block; width: 100%; height: 100%; }
+  .ce-title {
+    margin: 8px 0 0; font-family: var(--disp); font-weight: 800;
+    font-size: 30px; line-height: 1; letter-spacing: .09em; color: #fff;
+  }
+  .ce-meta { margin: 12px 0 0; font-size: 11.5px; line-height: 1.8; color: rgba(255,255,255,.5); font-weight: 500; }
+  .ce-meta .ce-tel { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: rgba(255,255,255,.86); }
+  .ce-cta {
+    width: 100%; margin: 22px 0 0; padding: 15px 18px;
+    border: 0; border-radius: 13px;
+    background: #fff; color: #0C0D0F;
+    font-size: 14.5px; font-weight: 800; letter-spacing: 0;
+    box-shadow: 0 18px 36px -18px rgba(0,0,0,.95);
+  }
+  .ce-cta:active { transform: translateY(1px); }
+
+  /* ══════════════════════ 3. 쇼룸 ══════════════════════ */
+  .shop { background: var(--bg); }
+
+  .hd {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,.84);
+    -webkit-backdrop-filter: saturate(1.6) blur(14px);
+    backdrop-filter: saturate(1.6) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .hd-row { display: flex; align-items: center; gap: 9px; padding: calc(9px + env(safe-area-inset-top)) 15px 9px; }
+  .hd-logo {
+    width: 34px; height: 34px; flex: 0 0 auto; border-radius: 10px;
+    background: var(--ink); color: #fff; display: grid; place-items: center;
+    padding: 4px;
+  }
+  .hd-logo svg { width: 100%; height: 100%; display: block; }
+  .hd-id { min-width: 0; flex: 1 1 auto; }
+  .hd-name {
+    font-family: var(--disp); font-size: 17px; font-weight: 800; letter-spacing: .055em;
+    line-height: 1.1; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .hd-sub { margin-top: 2px; font-size: 10px; font-weight: 600; color: var(--sub); letter-spacing: 0; white-space: nowrap; }
+  .hd-call {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
+    padding: 8px 10px; border-radius: 999px;
+    background: var(--ink); color: #fff; text-decoration: none;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0; white-space: nowrap;
+  }
+  .hd-call b { font-family: var(--mono); font-weight: 700; font-size: 10.5px; letter-spacing: -.02em; }
+  .hd-notice {
+    padding: 6px 15px; border-top: 1px solid var(--hair);
+    background: var(--bg3); text-align: center;
+    font-size: 10px; font-weight: 500; color: var(--sub); letter-spacing: 0;
+  }
+  .hd-filters {
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    padding: 9px 15px 11px;
+  }
+  .hd-filters::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 11px; border-radius: 999px;
+    background: #fff; border: 1px solid var(--line);
+    color: var(--mid); font-size: 11.5px; font-weight: 700; letter-spacing: 0;
+  }
+  .chip .n { font-family: var(--mono); font-size: 10px; font-weight: 600; color: var(--dim); }
+  .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip.on .n { color: rgba(255,255,255,.6); }
+  body.in-detail .hd-notice, body.in-detail .hd-filters { display: none; }
+
+  .main { padding: 0 0 8px; }
+  .live {
+    display: flex; align-items: center; gap: 6px;
+    padding: 10px 15px 0; font-size: 10px; font-weight: 600; color: var(--sub); letter-spacing: 0;
+  }
+  .live .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); flex: 0 0 auto; }
+  .live.off .dot { background: #D3A24B; }
+
+  /* ── 3D 회전판 ── */
+  .tt { padding: 0; }
+  .tt-stage {
+    position: relative; height: 322px; margin-top: 2px;
+    perspective: 980px; perspective-origin: 50% 40%;
+    overflow: hidden; touch-action: pan-y;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FCFDFD 46%, #F3F5F7 100%);
+    border-bottom: 1px solid var(--hair);
+  }
+  .tt-stage::after {
+    content: ""; position: absolute; left: 50%; bottom: 30px;
+    width: 330px; height: 58px; margin-left: -165px; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(17,19,21,.10) 0%, rgba(17,19,21,.04) 48%, rgba(17,19,21,0) 72%);
+    pointer-events: none;
+  }
+  .tt-disc {
+    position: absolute; left: 50%; bottom: 54px;
+    width: 220px; height: 40px; margin-left: -110px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,.7), rgba(238,241,244,.25));
+    pointer-events: none;
+  }
+  .tt-ring { position: absolute; left: 50%; top: 42%; width: 0; height: 0; transform-style: preserve-3d; }
+  .tt-fade { position: absolute; top: 0; bottom: 0; width: 46px; z-index: 200; pointer-events: none; }
+  .tt-fade.l { left: 0; background: linear-gradient(90deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.8) 42%, rgba(255,255,255,0) 100%); }
+  .tt-fade.r { right: 0; background: linear-gradient(270deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.8) 42%, rgba(255,255,255,0) 100%); }
+  .tt-card {
+    position: absolute; width: 248px; height: 176px; margin: -88px 0 0 -124px;
+    padding: 6px; border-radius: 15px;
+    background: #fff; border: 1px solid #E7EAEE;
+    box-shadow: 0 16px 30px -22px rgba(17,19,21,.5), 0 1px 2px rgba(17,19,21,.04);
+    opacity: .38; cursor: pointer; will-change: transform, opacity;
+    transition: transform .46s cubic-bezier(.2,.85,.25,1), opacity .4s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .tt-card img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; }
+  .tt-card:not(.front) .tt-badges, .tt-card:not(.front) .tt-plate { opacity: 0; }
+  .tt-badges, .tt-plate { transition: opacity .3s ease; }
+  .tt-card.front {
+    opacity: 1; border-color: #DCE0E5;
+    box-shadow: 0 26px 48px -24px rgba(17,19,21,.6), 0 2px 6px rgba(17,19,21,.06);
+  }
+  .tt-badges { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 3px 6px; border-radius: 6px;
+    font-size: 9px; font-weight: 800; letter-spacing: 0; white-space: nowrap;
+  }
+  .badge.st0 { background: var(--green); color: #fff; }
+  .badge.st1 { background: rgba(255,255,255,.95); color: var(--amber); border: 1px solid var(--amber-line); }
+  .badge.st2 { background: rgba(255,255,255,.95); color: var(--sub); border: 1px solid var(--line); }
+  .badge.sale { background: rgba(255,255,255,.92); color: var(--mid); border: 1px solid var(--line); }
+  .badge.owner { background: rgba(255,255,255,.94); color: var(--ink); border: 1px solid #DDE1E6; }
+  .badge.sample { background: rgba(255,255,255,.92); color: var(--dim); border: 1px dashed var(--line); }
+  .tt-plate {
+    position: absolute; left: 6px; right: 6px; bottom: 6px;
+    padding: 16px 10px 8px; border-radius: 0 0 10px 10px;
+    background: linear-gradient(0deg, rgba(255,255,255,.97) 32%, rgba(255,255,255,0));
+    display: flex; align-items: flex-end; gap: 6px;
+  }
+  .tt-plate .nm { font-size: 12px; font-weight: 800; color: var(--ink); line-height: 1.2; letter-spacing: 0; }
+  .tt-plate .pr {
+    margin-left: auto; font-family: var(--disp); font-size: 16px; font-weight: 800;
+    color: var(--ink); letter-spacing: 0; white-space: nowrap;
+  }
+  .tt-nav { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 6px 0 0; }
+  .tt-arrow {
+    width: 42px; height: 38px; border-radius: 11px;
+    background: #fff; border: 1px solid var(--line); color: var(--ink);
+    font-size: 18px; font-weight: 700; line-height: 1;
+  }
+  .tt-arrow:active { background: var(--bg2); }
+  .tt-count { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--dim); min-width: 56px; text-align: center; letter-spacing: 0; }
+  .tt-count b { color: var(--ink); font-weight: 700; }
+  .tt-open {
+    display: block; width: calc(100% - 30px); margin: 12px 15px 0; padding: 13px 16px;
+    border: 0; border-radius: 12px; background: var(--ink); color: #fff;
+    font-size: 14px; font-weight: 800; letter-spacing: 0; text-align: center;
+  }
+  .tt-open:active { transform: translateY(1px); }
+  .tt-open small { display: block; margin-top: 3px; font-size: 10px; font-weight: 500; color: rgba(255,255,255,.62); letter-spacing: 0; }
+  .tt-guide { margin: 10px 15px 0; text-align: center; font-size: 10px; font-weight: 500; color: var(--dim); line-height: 1.5; letter-spacing: 0; }
+  .tt-off { display: none !important; }
+
+  /* ── 상세 ── */
+  .dt { display: none; padding: 0 0 6px; }
+  .dt.on { display: block; }
+  .dt-bar { display: flex; align-items: center; gap: 8px; padding: 11px 15px 9px; }
+  .dt-back {
+    padding: 7px 11px; border-radius: 9px;
+    background: #fff; border: 1px solid var(--line); color: var(--ink);
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0;
+  }
+  .dt-crumb { margin-left: auto; font-size: 10px; font-weight: 600; color: var(--dim); letter-spacing: 0; }
+  .dt-gal {
+    position: relative; margin: 0 15px; border-radius: var(--r); overflow: hidden;
+    background: var(--bg2); border: 1px solid var(--line);
+  }
+  .dt-track {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .dt-track::-webkit-scrollbar { display: none; }
+  .dt-track img { flex: 0 0 100%; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; scroll-snap-align: start; display: block; }
+  .dt-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,.94); border: 1px solid rgba(17,19,21,.08);
+    color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1;
+    box-shadow: 0 4px 12px -4px rgba(17,19,21,.3);
+  }
+  .dt-arrow.prev { left: 8px; }
+  .dt-arrow.next { right: 8px; }
+  .dt-dots { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; gap: 4px; justify-content: center; }
+  .dt-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.62); box-shadow: 0 0 0 1px rgba(17,19,21,.06); transition: all .2s; }
+  .dt-dot.on { width: 14px; border-radius: 3px; background: var(--ink); }
+  .dt-badges { position: absolute; top: 9px; left: 9px; display: flex; gap: 4px; }
+  .dt-body { padding: 13px 15px 0; }
+  .dt-brand { font-family: var(--disp); font-size: 10.5px; font-weight: 700; letter-spacing: .18em; color: var(--dim); text-transform: uppercase; }
+  .dt-line { display: flex; align-items: flex-end; gap: 8px; margin-top: 3px; }
+  .dt-model { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.16; color: var(--ink); letter-spacing: -.02em; }
+  .dt-price { margin-left: auto; font-family: var(--disp); font-size: 20px; font-weight: 800; color: var(--ink); white-space: nowrap; letter-spacing: 0; }
+  .dt-owner { margin-top: 8px; }
+  .dt-owner .tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 8px; border-radius: 6px;
+    background: #fff; border: 1px solid #DDE1E6; color: var(--ink);
+    font-size: 10px; font-weight: 700; letter-spacing: 0;
+  }
+  .dt-spec { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .dt-spec div { background: var(--bg2); border-radius: 10px; padding: 9px 11px; }
+  .dt-spec span { display: block; font-size: 9px; font-weight: 700; letter-spacing: .08em; color: var(--dim); text-transform: uppercase; }
+  .dt-spec b { display: block; margin-top: 3px; font-size: 13px; font-weight: 700; color: var(--ink); font-family: var(--mono); letter-spacing: -.02em; }
+  .dt-memo {
+    margin-top: 8px; padding: 11px 12px; border-radius: 10px;
+    background: var(--bg3); border: 1px solid var(--hair);
+    font-size: 12px; line-height: 1.65; color: var(--mid); letter-spacing: 0;
+    word-break: keep-all;
+  }
+  .dt-ask {
+    display: block; width: 100%; margin-top: 10px; padding: 14px 13px;
+    border: 0; border-radius: 12px; background: var(--ink); color: #fff;
+    font-size: 14px; font-weight: 800; letter-spacing: 0;
+    text-decoration: none; text-align: center;
+  }
+  .dt-ask b { font-family: var(--mono); font-weight: 700; letter-spacing: -.02em; }
+  .dt-ask:active { transform: translateY(1px); }
+  .dt-ask-sub {
+    margin-top: 8px; text-align: center;
+    font-size: 10.5px; font-weight: 600; color: var(--dim); letter-spacing: 0;
+  }
+  .dt-ask-sub b { color: var(--mid); font-weight: 800; }
+
+  /* ── 댓글형 Q&A ── */
+  .cmt { margin: 24px 15px 0; }
+  .cmt-hd { display: flex; align-items: baseline; gap: 8px; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+  .cmt-hd h3 { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: 0; }
+  .cmt-hd h3 span { margin-left: 2px; color: var(--dim); font-weight: 700; font-family: var(--mono); font-size: 12px; }
+  .cmt-hd .hint { margin-left: auto; font-size: 9.5px; font-weight: 600; color: var(--dim); letter-spacing: 0; }
+  .cmt-item { padding: 11px 0 1px; }
+  .cmt-line {
+    padding-bottom: 10px; border-bottom: 1px solid var(--hair);
+    font-size: 12.5px; line-height: 1.62; color: var(--ink2);
+    word-break: keep-all; letter-spacing: 0;
+  }
+  .cmt-line .who { font-weight: 800; color: var(--ink); margin-right: 5px; }
+  .cmt-line .when { font-size: 10px; font-weight: 600; color: var(--dim); margin-right: 5px; font-family: var(--mono); }
+  .cmt-line .secret { color: var(--amber); font-weight: 700; }
+  .cmt-line .owner-tag {
+    display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 4px;
+    background: var(--bg2); color: var(--sub); font-size: 9px; font-weight: 700; vertical-align: 1px;
+  }
+  .cmt-reply {
+    position: relative; margin-top: 9px; padding: 0 0 9px 16px;
+    border-bottom: 1px solid var(--hair);
+    font-size: 12.5px; line-height: 1.62; color: var(--ink2);
+    word-break: keep-all; letter-spacing: 0;
+  }
+  .cmt-reply::before { content: "↳"; position: absolute; left: 0; top: 0; color: var(--dim); font-size: 11px; }
+  .cmt-reply .who { font-weight: 800; color: var(--ink); margin-right: 5px; }
+  .cmt-reply .when { font-size: 10px; font-weight: 600; color: var(--dim); margin-right: 5px; font-family: var(--mono); }
+  .cmt-empty { padding: 22px 0 4px; text-align: center; font-size: 11.5px; color: var(--dim); line-height: 1.6; }
+  .cmt-tools { display: flex; justify-content: flex-end; gap: 10px; padding: 7px 0 9px; border-bottom: 1px solid var(--hair); }
+  .cmt-reply + .cmt-tools { border-bottom: 1px solid var(--hair); }
+  .cmt-tool {
+    padding: 0; background: none; border: 0;
+    font-size: 10.5px; font-weight: 700; color: var(--dim); letter-spacing: 0;
+    border-bottom: 1px dotted #D6DAE0; line-height: 1.5;
+  }
+  .cmt-tool.danger { color: #B4291F; border-bottom-color: #E8C4C1; }
+  .cmt-edit {
+    margin: 0 0 10px; padding: 10px; border: 1px dashed #DDE1E6; border-radius: 10px;
+    background: var(--bg3);
+  }
+  .cmt-edit .in {
+    width: 100%; padding: 8px 9px; border: 1px solid var(--line); border-radius: 8px;
+    background: #fff; color: var(--ink); font-family: inherit; font-size: 12px; letter-spacing: 0;
+  }
+  .cmt-edit .in:focus { outline: none; border-color: var(--ink); }
+  .cmt-edit .row { display: flex; gap: 5px; margin-top: 6px; align-items: center; }
+  .cmt-edit .row .in.pin { width: 88px; flex: 0 0 auto; text-align: center; font-family: var(--mono); }
+  .cmt-edit .row .btn {
+    flex: 1 1 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line);
+    background: #fff; color: var(--mid); font-size: 11px; font-weight: 800; letter-spacing: 0;
+  }
+  .cmt-edit .row .btn.go { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .cmt-edit .row .btn.del { background: #B4291F; border-color: #B4291F; color: #fff; }
+  .cmt-edit .hint { margin-top: 6px; font-size: 9.5px; font-weight: 600; color: var(--dim); letter-spacing: 0; }
+
+  .cform { margin: 14px 0 0; padding: 11px 11px 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .cf-row { display: flex; gap: 6px; }
+  .cf-in {
+    flex: 1 1 0; min-width: 0; width: 100%;
+    padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px;
+    background: #fff; color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0;
+  }
+  .cf-in::placeholder { color: #AEB4BC; font-weight: 500; }
+  .cf-in:focus { outline: none; border-color: var(--ink); }
+  .cf-row2 { display: flex; gap: 6px; margin-top: 6px; }
+  .cf-pin {
+    flex: 0 0 92px; width: 92px; padding: 9px 8px; border: 1px solid var(--line); border-radius: 9px;
+    background: #fff; color: var(--ink); font-family: var(--mono); font-size: 12px; font-weight: 600;
+    letter-spacing: .12em; text-align: center;
+  }
+  .cf-pin::placeholder { font-family: var(--sans); font-weight: 600; letter-spacing: 0; color: #AEB4BC; }
+  .cf-pin:focus { outline: none; border-color: var(--ink); }
+  .cf-send {
+    flex: 0 0 auto; padding: 0 16px; border: 0; border-radius: 9px;
+    background: var(--ink); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 0;
+  }
+  .cf-send:disabled { opacity: .45; }
+  .cf-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-top: 8px; }
+  .cf-secret { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+  .cf-secret input { width: 13px; height: 13px; margin: 0; accent-color: #111315; }
+  .cf-secret span { font-size: 11px; font-weight: 700; color: var(--mid); letter-spacing: 0; }
+  .cf-secret em { font-style: normal; font-weight: 500; color: var(--dim); font-size: 10px; }
+  .cf-warn { margin-left: auto; font-size: 10px; font-weight: 700; color: #B4291F; letter-spacing: 0; }
+
+  /* ── 하단 ── */
+  .foot { margin: 26px 15px 0; padding: 18px 0 calc(26px + env(safe-area-inset-bottom)); text-align: center; border-top: 1px solid var(--hair); }
+  .foot-admin {
+    background: none; border: 0; padding: 4px 6px;
+    font-size: 10.5px; font-weight: 600; color: var(--dim); letter-spacing: 0;
+    border-bottom: 1px dotted #D6DAE0;
+  }
+  .foot-note { margin: 12px 0 0; font-size: 10px; line-height: 1.7; color: var(--dim); letter-spacing: 0; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 300;
+    transform: translate(-50%, 10px); opacity: 0; pointer-events: none;
+    max-width: calc(100% - 32px);
+    padding: 11px 15px; border-radius: 11px;
+    background: var(--ink); color: #fff;
+    font-size: 12px; font-weight: 700; line-height: 1.4; letter-spacing: 0;
+    box-shadow: 0 14px 30px -14px rgba(17,19,21,.6);
+    transition: opacity .22s, transform .22s;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .toast.err { background: #B4291F; }
+
+  /* ══════════════════════ 4. 사장님 관리 ══════════════════════ */
+  .adm { position: fixed; inset: 0; z-index: 800; display: none; background: var(--bg); }
+  .adm.open { display: flex; flex-direction: column; }
+  .adm-hd {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
+    padding: calc(11px + env(safe-area-inset-top)) 15px 11px;
+    border-bottom: 1px solid var(--line); background: #fff;
+  }
+  .adm-hd .t { font-size: 14.5px; font-weight: 800; color: var(--ink); letter-spacing: 0; }
+  .adm-hd .t small { display: block; margin-top: 2px; font-size: 10px; font-weight: 600; color: var(--dim); letter-spacing: 0; }
+  .adm-hd .grow { flex: 1 1 auto; }
+  .adm-hd button {
+    padding: 7px 11px; border-radius: 9px; background: #fff; border: 1px solid var(--line);
+    color: var(--ink); font-size: 11.5px; font-weight: 700; letter-spacing: 0;
+  }
+  .adm-body { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
+
+  .pin-wrap { max-width: 340px; margin: 0 auto; padding: 40px 22px 20px; text-align: center; }
+  .pin-mark { width: 44px; height: 44px; margin: 0 auto 14px; border-radius: 50%; background: var(--bg2); display: grid; place-items: center; font-size: 19px; }
+  .pin-title { font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: 0; }
+  .pin-desc { margin-top: 5px; font-size: 11px; color: var(--sub); line-height: 1.55; letter-spacing: 0; }
+  .pin-field { margin-top: 20px; display: flex; gap: 6px; }
+  .pin-in {
+    flex: 1 1 auto; min-width: 0; padding: 12px 13px;
+    border: 1px solid var(--line); border-radius: 11px; background: #fff;
+    color: var(--ink); font-family: var(--mono); font-size: 15px; font-weight: 600; letter-spacing: .18em;
+    text-align: center;
+  }
+  .pin-in::placeholder { font-family: var(--sans); font-size: 11.5px; font-weight: 600; letter-spacing: 0; color: #AEB4BC; }
+  .pin-in:focus { outline: none; border-color: var(--ink); }
+  .pin-go {
+    flex: 0 0 auto; padding: 0 20px; border: 0; border-radius: 11px;
+    background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 800; letter-spacing: 0;
+  }
+  .pin-go:disabled { opacity: .45; }
+  .pin-err { min-height: 16px; margin-top: 8px; font-size: 10.5px; font-weight: 700; color: #B4291F; letter-spacing: 0; }
+  .pin-note { margin-top: 14px; font-size: 9.5px; line-height: 1.6; color: var(--dim); letter-spacing: 0; }
+
+  .adm-banner {
+    display: none; align-items: center; gap: 8px; margin: 11px 15px 0; padding: 10px 11px;
+    border-radius: 10px; background: var(--amber-bg); border: 1px solid #F2DFC0;
+    font-size: 10.5px; font-weight: 700; color: var(--amber); letter-spacing: 0; line-height: 1.45;
+    word-break: keep-all;
+  }
+  .adm-banner.on { display: flex; }
+  .adm-banner span { flex: 1 1 auto; min-width: 0; }
+  .adm-banner button {
+    flex: 0 0 auto; padding: 5px 9px; border-radius: 7px;
+    background: #fff; border: 1px solid #E9D3AE; color: var(--amber);
+    font-size: 10px; font-weight: 800; letter-spacing: 0;
+  }
+
+  .adm-tabs { display: flex; gap: 3px; margin: 12px 15px 0; padding: 3px; border-radius: 11px; background: var(--bg2); }
+  .adm-tab {
+    flex: 1 1 0; padding: 8px 4px; border: 0; border-radius: 9px; background: transparent;
+    color: var(--sub); font-size: 11.5px; font-weight: 700; letter-spacing: 0;
+  }
+  .adm-tab.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(17,19,21,.1); }
+  .adm-panel { display: none; padding: 13px 15px 0; }
+  .adm-panel.on { display: block; }
+
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 13px; background: #fff; }
+  .card + .card { margin-top: 9px; }
+  .card h4 { margin: 0 0 10px; font-size: 12.5px; font-weight: 800; color: var(--ink); letter-spacing: 0; }
+  .f-field { margin-top: 10px; }
+  .f-field:first-of-type { margin-top: 0; }
+  .f-label { display: block; margin-bottom: 5px; font-size: 10px; font-weight: 700; color: var(--sub); letter-spacing: 0; }
+  .f-in, .f-area {
+    width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px;
+    background: #fff; color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 500; letter-spacing: 0;
+  }
+  .f-area { min-height: 70px; resize: vertical; line-height: 1.55; }
+  .f-in:focus, .f-area:focus { outline: none; border-color: var(--ink); }
+  .f-row { display: flex; gap: 6px; }
+  .f-row > .f-field { flex: 1 1 0; min-width: 0; margin-top: 10px; }
+  .f-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .f-chip {
+    padding: 6px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--line);
+    color: var(--mid); font-size: 11px; font-weight: 700; letter-spacing: 0;
+  }
+  .f-chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .f-photos { display: flex; gap: 6px; flex-wrap: wrap; }
+  .f-thumb {
+    position: relative; width: 58px; height: 46px; border-radius: 8px; overflow: hidden;
+    background: var(--bg2); border: 1px solid var(--line); display: grid; place-items: center;
+    font-size: 8.5px; font-weight: 700; color: var(--dim); text-align: center; line-height: 1.2;
+  }
+  .f-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .f-thumb .rmv {
+    position: absolute; top: 1px; right: 1px; width: 15px; height: 15px; border-radius: 50%;
+    background: rgba(17,19,21,.72); border: 0; color: #fff; font-size: 8px; line-height: 1; padding: 0;
+  }
+  .f-file {
+    display: inline-block; margin-top: 8px; padding: 8px 11px; border-radius: 8px;
+    background: var(--ink); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0;
+    text-align: center;
+  }
+  .f-file.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .f-cams { display: flex; gap: 6px; margin-top: 2px; }
+  .f-cams .f-file { flex: 1 1 0; margin-top: 6px; }
+  .f-studio {
+    display: flex; align-items: flex-start; gap: 8px; margin-top: 9px; padding: 9px 10px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--bg3); cursor: pointer;
+  }
+  .f-studio input { width: 15px; height: 15px; margin: 1px 0 0; accent-color: #111315; flex: 0 0 auto; }
+  .f-studio span { min-width: 0; }
+  .f-studio b { display: block; font-size: 11.5px; font-weight: 800; color: var(--ink); letter-spacing: 0; }
+  .f-studio em { display: block; margin-top: 2px; font-style: normal; font-size: 9.5px; font-weight: 500; color: var(--sub); line-height: 1.5; letter-spacing: 0; word-break: keep-all; }
+  .f-studio-note { margin-top: 6px; font-size: 9.5px; font-weight: 700; color: var(--amber); line-height: 1.5; letter-spacing: 0; word-break: keep-all; }
+  .f-studio-note:empty { display: none; }
+  .f-thumb .st {
+    position: absolute; top: 1px; left: 1px; width: 15px; height: 15px; border-radius: 50%;
+    background: rgba(17,19,21,.72); border: 0; color: #fff; font-size: 8px; line-height: 1; padding: 0;
+  }
+  .f-hint { margin-top: 6px; font-size: 9.5px; line-height: 1.5; color: var(--dim); letter-spacing: 0; }
+  .f-err { margin-top: 8px; font-size: 10.5px; font-weight: 700; color: #B4291F; letter-spacing: 0; }
+  .f-save { width: 100%; margin-top: 11px; padding: 12px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: 0; }
+  .f-save:disabled { opacity: .5; }
+  .f-edit {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 11px; padding: 9px 10px;
+    border-radius: 9px; background: var(--amber-bg); border: 1px solid #F2DFC0;
+  }
+  .f-edit-txt { flex: 1 1 auto; min-width: 0; font-size: 11px; font-weight: 700; color: var(--mid); letter-spacing: 0; line-height: 1.45; word-break: keep-all; }
+  .f-edit-txt strong { color: var(--ink); font-weight: 800; }
+  .f-edit-cancel {
+    flex: 0 0 auto; padding: 6px 10px; border-radius: 8px; background: #fff;
+    border: 1px solid var(--line); color: var(--mid); font-size: 10.5px; font-weight: 700; letter-spacing: 0;
+  }
+
+  .ad-row { border: 1px solid var(--line); border-radius: 11px; padding: 11px; background: #fff; }
+  .ad-row + .ad-row { margin-top: 8px; }
+  .ad-row-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .ad-row-name { font-size: 12.5px; font-weight: 800; color: var(--ink); letter-spacing: 0; }
+  .ad-pill { padding: 2px 6px; border-radius: 5px; font-size: 9px; font-weight: 800; letter-spacing: 0; }
+  .ad-pill.st0 { background: #E7F5F0; color: var(--green); }
+  .ad-pill.st1 { background: var(--amber-bg); color: var(--amber); }
+  .ad-pill.st2 { background: var(--bg2); color: var(--sub); }
+  .ad-pill.secret { background: var(--amber-bg); color: var(--amber); }
+  .ad-pill.sample { background: var(--bg2); color: var(--dim); }
+  .ad-meta { margin-top: 5px; font-size: 10.5px; color: var(--sub); line-height: 1.5; letter-spacing: 0; }
+  .ad-body { margin-top: 7px; font-size: 12px; color: var(--ink2); line-height: 1.55; letter-spacing: 0; word-break: keep-all; }
+  .ad-phone { display: inline-block; margin-top: 6px; font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: 0; }
+  .ad-btns { display: flex; gap: 5px; margin-top: 8px; flex-wrap: wrap; }
+  .ad-btn { flex: 1 1 auto; padding: 7px 9px; border-radius: 8px; background: #fff; border: 1px solid var(--line); color: var(--mid); font-size: 10.5px; font-weight: 700; letter-spacing: 0; }
+  .ad-btn.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .ad-btn.danger { color: #B4291F; border-color: #F0D3D0; }
+  .ad-btn.danger.on { background: #B4291F; border-color: #B4291F; color: #fff; }
+  .ad-reply { margin-top: 8px; padding: 9px 10px; border-radius: 9px; background: var(--bg2); }
+  .ad-reply .lbl { font-size: 9px; font-weight: 800; color: var(--sub); letter-spacing: 0; }
+  .ad-reply .txt { margin-top: 3px; font-size: 11.5px; color: var(--ink2); line-height: 1.55; letter-spacing: 0; }
+  .ad-empty { padding: 30px 12px; text-align: center; font-size: 11.5px; color: var(--dim); line-height: 1.65; letter-spacing: 0; }
+
+  @media (min-width: 561px) {
+    .toast { max-width: 520px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ═══════════ 쇼룸 ═══════════ -->
+  <div class="shop" id="shop">
+    <header class="hd">
+      <div class="hd-row">
+        <div class="hd-logo ci-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="3.2"/><g fill="currentColor"><circle cx="32" cy="12.6" r="1.35"/><circle cx="45.7" cy="18.3" r="1.35"/><circle cx="51.4" cy="32" r="1.35"/><circle cx="45.7" cy="45.7" r="1.35"/><circle cx="32" cy="51.4" r="1.35"/><circle cx="18.3" cy="45.7" r="1.35"/><circle cx="12.6" cy="32" r="1.35"/><circle cx="18.3" cy="18.3" r="1.35"/></g><text x="32" y="32.8" text-anchor="middle" dominant-baseline="middle" font-family="'Barlow Condensed','Pretendard',Arial,sans-serif" font-size="21" font-weight="800" letter-spacing="0.3" fill="currentColor">90</text><path d="M55.4 16.6 A27.4 27.4 0 0 1 55.4 47.4" fill="none" stroke="#E11D48" stroke-width="6" stroke-linecap="round"/></svg></div>
+        <div class="hd-id">
+          <div class="hd-name">90 BIKE MOTORS</div>
+          <div class="hd-sub">양산 평산동 · 24시 쇼룸</div>
+        </div>
+        <a class="hd-call" href="tel:01079077707">📞 <b>010-7907-7707</b></a>
+      </div>
+      <div class="hd-notice">안내: 매장·타 채널 동시 게재로 방문 전 확인 부탁드립니다.</div>
+      <div class="hd-filters" id="hdFilters"></div>
+    </header>
+
+    <main class="main">
+      <div class="live" id="live"><span class="dot"></span><span id="liveText">쇼룸을 불러오는 중…</span></div>
+
+      <!-- 3D 회전판 -->
+      <section class="tt" id="ttWrap">
+        <div class="tt-stage" id="ttStage">
+          <div class="tt-disc"></div>
+          <div class="tt-ring" id="ttRing"></div>
+          <div class="tt-fade l"></div>
+          <div class="tt-fade r"></div>
+        </div>
+        <div class="tt-nav">
+          <button class="tt-arrow" type="button" onclick="turn(-1)" aria-label="이전 모델">‹</button>
+          <div class="tt-count"><b id="ttNow">1</b> / <span id="ttTotal">4</span></div>
+          <button class="tt-arrow" type="button" onclick="turn(1)" aria-label="다음 모델">›</button>
+        </div>
+        <button class="tt-open" type="button" id="ttOpen" onclick="openDetail()">
+          자세히 보기 →
+          <small id="ttOpenSub"></small>
+        </button>
+        <div class="tt-guide">좌우로 넘겨 모델을 돌려 보세요 · 가운데 모델을 누르면 상세가 열립니다</div>
+      </section>
+
+      <!-- 개별 상세 -->
+      <section class="dt" id="dt">
+        <div class="dt-bar">
+          <button class="dt-back" type="button" onclick="closeDetail()">← 뒤로</button>
+          <span class="dt-crumb" id="dtCrumb"></span>
+        </div>
+        <div class="dt-gal">
+          <div class="dt-track" id="dtTrack"></div>
+          <button class="dt-arrow prev" type="button" onclick="slidePhoto(-1)" aria-label="이전 사진">‹</button>
+          <button class="dt-arrow next" type="button" onclick="slidePhoto(1)" aria-label="다음 사진">›</button>
+          <div class="dt-badges" id="dtBadges"></div>
+          <div class="dt-dots" id="dtDots"></div>
+        </div>
+        <div class="dt-body">
+          <div class="dt-brand" id="dtBrand"></div>
+          <div class="dt-line">
+            <h2 class="dt-model" id="dtModel"></h2>
+            <div class="dt-price" id="dtPrice"></div>
+          </div>
+          <div class="dt-owner" id="dtOwner"></div>
+          <div class="dt-spec" id="dtSpec"></div>
+          <div class="dt-memo" id="dtMemo"></div>
+          <a class="dt-ask" id="dtAsk" href="tel:01079077707">📞 전화 문의 <b>010-7907-7707</b></a>
+          <div class="dt-ask-sub">글 문의는 <b>아래 댓글</b>에 남겨 주세요 · 사장님이 직접 답글 답니다</div>
+        </div>
+
+        <section class="cmt">
+          <div class="cmt-hd">
+            <h3>댓글 <span id="cmtCount">0</span></h3>
+            <span class="hint">비밀 댓글은 사장님만 확인</span>
+          </div>
+          <div id="cmtList"></div>
+
+          <div class="cform">
+            <div class="cf-row">
+              <input class="cf-in" id="cfName" type="text" maxlength="20" placeholder="이름" autocomplete="name" />
+              <input class="cf-in" id="cfPhone" type="tel" inputmode="tel" maxlength="13" placeholder="연락처 010-1234-5678" autocomplete="tel" />
+            </div>
+            <div class="cf-row2">
+              <input class="cf-in" id="cfBody" type="text" maxlength="500" placeholder="시승·구매 문의를 댓글로 남겨 주세요" />
+              <button class="cf-send" id="cfSend" type="button" onclick="sendComment()">등록</button>
+            </div>
+            <div class="cf-foot">
+              <input class="cf-pin" id="cfPin" type="password" inputmode="numeric" maxlength="4" placeholder="비번 4자리" autocomplete="off" aria-label="댓글 비밀번호 4자리" />
+              <label class="cf-secret" for="cfSecret">
+                <input type="checkbox" id="cfSecret" checked />
+                <span>🔒 비밀 댓글 <em>(사장님만 확인)</em></span>
+              </label>
+              <span class="cf-warn" id="cfWarn"></span>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <footer class="foot">
+        <button class="foot-admin" type="button" onclick="openAdmin()">사장님 관리</button>
+        <p class="foot-note">
+          90바이크 · 경남 양산시 평산남1길 10 · 010-7907-7707<br />
+          수리 · 경정비 · 매입/판매 · 보험처리 · 출장수리<br />
+          문 닫힌 뒤에도 쇼룸은 24시간 열려 있습니다
+        </p>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════ 사장님 관리 ═══════════ -->
+<div class="adm" id="adm">
+  <div class="adm-hd">
+    <div class="t">사장님 관리<small id="admSub">90바이크 쇼룸</small></div>
+    <span class="grow"></span>
+    <button type="button" id="admLogout" style="display:none;" onclick="adminLogout()">로그아웃</button>
+    <button type="button" onclick="closeAdmin()">닫기</button>
+  </div>
+  <div class="adm-body" id="admBody">
+    <div id="pinWrap">
+      <div class="pin-wrap">
+        <div class="pin-mark">🔐</div>
+        <div class="pin-title">사장님 전용</div>
+        <div class="pin-desc">매물 올리기와 댓글 답글은<br />비밀번호를 넣어야 열립니다.</div>
+        <form class="pin-field" id="pinForm" onsubmit="return false;">
+          <input class="pin-in" id="pinInput" type="password" autocomplete="current-password" maxlength="20" placeholder="비밀번호 (영문·숫자 4~20자)" aria-label="사장님 비밀번호" />
+          <button class="pin-go" id="pinGo" type="submit" onclick="pinSubmit()">확인</button>
+        </form>
+        <div class="pin-err" id="pinErr"></div>
+        <div class="pin-note">처음 비밀번호는 9090입니다 · 5번 틀리면 60초 동안 잠깁니다</div>
+      </div>
+    </div>
+
+    <div id="admMain" style="display:none;">
+      <div class="adm-banner" id="pinBanner">
+        <span>⚠️ 초기 비밀번호(9090)를 꼭 변경해 주세요</span>
+        <button type="button" onclick="adminTab('security')">변경하기</button>
+      </div>
+      <div class="adm-tabs">
+        <button class="adm-tab on" type="button" data-tab="new" onclick="adminTab('new')">매물 등록</button>
+        <button class="adm-tab" type="button" data-tab="manage" onclick="adminTab('manage')">매물 관리</button>
+        <button class="adm-tab" type="button" data-tab="inq" onclick="adminTab('inq')">댓글 관리</button>
+        <button class="adm-tab" type="button" data-tab="security" onclick="adminTab('security')">보안</button>
+      </div>
+
+      <div class="adm-panel on" id="panelNew">
+        <div class="card">
+          <div class="f-edit" id="fEditBanner" style="display:none;">
+            <div class="f-edit-txt">✏️ 매물 수정 중: <strong id="fEditName"></strong></div>
+            <button class="f-edit-cancel" type="button" onclick="cancelBikeEdit()">취소</button>
+          </div>
+          <h4 id="fHead">🏍️ 매물 올리기</h4>
+          <div class="f-field">
+            <span class="f-label">매물 구분</span>
+            <div class="f-chips" id="fSaleType">
+              <button class="f-chip" type="button" data-v="신차" onclick="pickSaleType('신차')">신차</button>
+              <button class="f-chip on" type="button" data-v="중고" onclick="pickSaleType('중고')">중고</button>
+            </div>
+          </div>
+          <div class="f-field">
+            <span class="f-label">브랜드</span>
+            <div class="f-chips" id="fBrand">
+              <button class="f-chip" type="button" data-v="혼다" onclick="pickBrand('혼다')">혼다</button>
+              <button class="f-chip" type="button" data-v="야마하" onclick="pickBrand('야마하')">야마하</button>
+              <button class="f-chip" type="button" data-v="SYM" onclick="pickBrand('SYM')">SYM</button>
+              <button class="f-chip" type="button" data-v="스즈키" onclick="pickBrand('스즈키')">스즈키</button>
+              <button class="f-chip" type="button" data-v="대림" onclick="pickBrand('대림')">대림</button>
+              <button class="f-chip" type="button" data-v="기타" onclick="pickBrand('기타')">기타</button>
+            </div>
+          </div>
+          <div class="f-field">
+            <label class="f-label" for="fModel">모델명</label>
+            <input class="f-in" id="fModel" type="text" maxlength="40" placeholder="예) PCX 125" />
+          </div>
+          <div class="f-row">
+            <div class="f-field">
+              <label class="f-label" for="fYear">연식</label>
+              <input class="f-in" id="fYear" type="number" inputmode="numeric" min="1980" max="2035" placeholder="2023" />
+            </div>
+            <div class="f-field">
+              <label class="f-label" for="fCc">배기량(cc)</label>
+              <input class="f-in" id="fCc" type="number" inputmode="numeric" min="1" max="2000" placeholder="125" />
+            </div>
+          </div>
+          <div class="f-row">
+            <div class="f-field">
+              <label class="f-label" for="fMileage">주행거리(km)</label>
+              <input class="f-in" id="fMileage" type="number" inputmode="numeric" min="0" max="999999" placeholder="12400" />
+            </div>
+            <div class="f-field">
+              <label class="f-label" for="fPrice">판매가격(만원)</label>
+              <input class="f-in" id="fPrice" type="number" inputmode="numeric" min="1" max="99999" placeholder="285" />
+            </div>
+          </div>
+          <div class="f-field">
+            <span class="f-label">서류 상태</span>
+            <div class="f-chips" id="fDoc">
+              <button class="f-chip on" type="button" data-v="폐지완료" onclick="pickDoc('폐지완료')">폐지완료</button>
+              <button class="f-chip" type="button" data-v="등록중" onclick="pickDoc('등록중')">등록중</button>
+              <button class="f-chip" type="button" data-v="신차" onclick="pickDoc('신차')">신차</button>
+            </div>
+          </div>
+          <div class="f-field">
+            <span class="f-label">사진 (카메라 · 앨범 · 최대 4장)</span>
+            <div class="f-photos" id="fPhotos"></div>
+            <label class="f-studio" for="fStudio">
+              <input type="checkbox" id="fStudio" />
+              <span>
+                <b>✨ 스튜디오 배경 자동 변환</b>
+                <em>고른 사진의 배경을 따서 어두운 스튜디오 벽·바닥 그림자로 바꿔 올립니다 (사진은 이 폰 안에서만 처리)</em>
+              </span>
+            </label>
+            <div class="f-studio-note" id="fStudioNote"></div>
+            <div class="f-cams">
+              <label class="f-file" for="fPhotoCam">📷 바로 찍기</label>
+              <input id="fPhotoCam" type="file" accept="image/*" capture="environment" style="display:none;" onchange="onPhotoPick(event)" />
+              <label class="f-file ghost" for="fPhoto">🖼️ 앨범에서 고르기</label>
+              <input id="fPhoto" type="file" accept="image/*" multiple style="display:none;" onchange="onPhotoPick(event)" />
+            </div>
+            <div class="f-hint" id="fFileName">여러 장 고르면 장마다 자동으로 줄여서 저장합니다 (최대 4장)</div>
+          </div>
+          <div class="f-field">
+            <label class="f-label" for="fMemo">정비 / 튜닝 메모</label>
+            <textarea class="f-area" id="fMemo" maxlength="300" placeholder="예) 엔진오일·브레이크패드 신품 교체, 시승 언제든 가능"></textarea>
+          </div>
+          <div class="f-field">
+            <span class="f-label" id="fStatusLabel">처음 상태</span>
+            <div class="f-chips" id="fStatus">
+              <button class="f-chip on" type="button" data-v="판매중" onclick="pickNewStatus('판매중')">판매중</button>
+              <button class="f-chip" type="button" data-v="예약중" onclick="pickNewStatus('예약중')">예약중</button>
+              <button class="f-chip" type="button" data-v="판매완료" onclick="pickNewStatus('판매완료')">판매완료</button>
+            </div>
+          </div>
+          <div class="f-err" id="fErr"></div>
+          <button class="f-save" id="fSave" type="button" onclick="adminSaveBike()">매물 올리기</button>
+        </div>
+      </div>
+
+      <div class="adm-panel" id="panelManage"><div id="admBikeList"></div></div>
+      <div class="adm-panel" id="panelInq"><div id="admInqList"></div></div>
+
+      <div class="adm-panel" id="panelSecurity">
+        <div class="card">
+          <h4>🔐 사장님 비밀번호 변경</h4>
+          <div class="f-field">
+            <label class="f-label" for="pinCur">현재 비밀번호</label>
+            <input class="f-in" id="pinCur" type="password" maxlength="20" autocomplete="current-password" placeholder="지금 쓰는 비밀번호" />
+          </div>
+          <div class="f-field">
+            <label class="f-label" for="pinNew">새 비밀번호 (영문·숫자 4~20자)</label>
+            <input class="f-in" id="pinNew" type="password" maxlength="20" autocomplete="new-password" placeholder="예) pyeongsan90" />
+          </div>
+          <div class="f-field">
+            <label class="f-label" for="pinNew2">새 비밀번호 확인</label>
+            <input class="f-in" id="pinNew2" type="password" maxlength="20" autocomplete="new-password" placeholder="한 번 더" />
+          </div>
+          <div class="f-err" id="pinChangeErr"></div>
+          <button class="f-save" type="button" id="pinChangeBtn" onclick="adminChangePin()">비밀번호 바꾸기</button>
+          <div class="f-hint">영문 대·소문자와 숫자를 섞으면 더 안전합니다. 바꾼 뒤에는 새 비밀번호로만 들어올 수 있습니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════ 1. 입장 게이트 ═══════════ -->
+<div class="gate" id="gate">
+  <div class="gate-in">
+    <div class="gate-eyebrow">Yangsan · Pyeongsan-dong</div>
+    <div class="gate-mark ci-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="3.2"/><g fill="currentColor"><circle cx="32" cy="12.6" r="1.35"/><circle cx="45.7" cy="18.3" r="1.35"/><circle cx="51.4" cy="32" r="1.35"/><circle cx="45.7" cy="45.7" r="1.35"/><circle cx="32" cy="51.4" r="1.35"/><circle cx="18.3" cy="45.7" r="1.35"/><circle cx="12.6" cy="32" r="1.35"/><circle cx="18.3" cy="18.3" r="1.35"/></g><text x="32" y="32.8" text-anchor="middle" dominant-baseline="middle" font-family="'Barlow Condensed','Pretendard',Arial,sans-serif" font-size="21" font-weight="800" letter-spacing="0.3" fill="currentColor">90</text><path d="M55.4 16.6 A27.4 27.4 0 0 1 55.4 47.4" fill="none" stroke="#E11D48" stroke-width="6" stroke-linecap="round"/></svg></div>
+    <h1 class="gate-word">90 BIKE MOTORS</h1>
+    <p class="gate-sub">수리 · 경정비 · 매입 / 판매</p>
+    <button class="gate-enter" type="button" id="gateEnter" onclick="enterFilm()"><span class="tri">▶</span> 입장하기</button>
+    <p class="gate-note">8초 브랜드 필름과 함께 쇼룸이 열립니다</p>
+  </div>
+</div>
+
+<!-- ═══════════ 2. CF 인트로 ═══════════ -->
+<div class="cine" id="cine" aria-hidden="true">
+  <!-- 5.28초에 영상 레이어가 걷히면 그 아래에서 드러나는 엔딩 대문 -->
+  <div class="cine-end" id="cineEnd">
+    <div class="ce-photo"><div class="ce-bg"></div><img src="90bike-sign.jpg" alt="90 BIKE MOTORS 매장 간판" /></div>
+    <div class="ce-body">
+      <div class="ce-mark ci-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="3.2"/><g fill="currentColor"><circle cx="32" cy="12.6" r="1.35"/><circle cx="45.7" cy="18.3" r="1.35"/><circle cx="51.4" cy="32" r="1.35"/><circle cx="45.7" cy="45.7" r="1.35"/><circle cx="32" cy="51.4" r="1.35"/><circle cx="18.3" cy="45.7" r="1.35"/><circle cx="12.6" cy="32" r="1.35"/><circle cx="18.3" cy="18.3" r="1.35"/></g><text x="32" y="32.8" text-anchor="middle" dominant-baseline="middle" font-family="'Barlow Condensed','Pretendard',Arial,sans-serif" font-size="21" font-weight="800" letter-spacing="0.3" fill="currentColor">90</text><path d="M55.4 16.6 A27.4 27.4 0 0 1 55.4 47.4" fill="none" stroke="#E11D48" stroke-width="6" stroke-linecap="round"/></svg></div>
+      <div class="ce-kicker">Yangsan · Pyeongsan-dong</div>
+      <h2 class="ce-title">90 BIKE MOTORS</h2>
+      <div class="ce-meta">양산 평산동 · 수리 · 경정비 · 매입/판매<br /><span class="ce-tel">010-7907-7707</span> · 경남 양산시 평산남1길 10</div>
+      <button class="ce-cta" type="button" id="ceCta" onclick="enterShopRoom()">90바이크 쇼룸 둘러보기 →</button>
+    </div>
+  </div>
+
+  <div class="cine-film" id="cineFilm">
+    <video class="cine-video" id="cineVideo" src="90bike-intro.mp4" playsinline webkit-playsinline preload="metadata" poster="90bike-sign.jpg"></video>
+    <div class="cine-loading" id="cineLoading"><span></span></div>
+    <button class="cine-skip hidden" type="button" id="cineSkip" onclick="skipFilm()">SKIP <span class="chev">›</span></button>
+  </div>
+</div>
+
+<script src="app-web.js"></script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   90바이크 전용 화이트 프리미엄 쇼룸
+   ══════════════════════════════════════════════════════════════ */
+const SAMPLE_META = {
+  '혼다|포르자 750 (흰색)': { photos: ['bike-forza-1.jpg', 'bike-forza-2.jpg', 'bike-forza-3.jpg'], owner: '이정권' },
+  '야마하|X맥스 300': { photos: ['bike-xmax-1.jpg', 'bike-xmax-2.jpg', 'bike-xmax-3.jpg'], owner: '' },
+  '혼다|PCX 125': { photos: ['bike-pcx-1.jpg', 'bike-pcx-2.jpg', 'bike-pcx-3.jpg'], owner: '' },
+  '제주목장|백마 (1마력)': { photos: ['horse-sample.jpg'], owner: '', cc_text: '1마력', mileage_text: '당근 3kg/일' },
+  '야마하|엔맥스 125': { photos: ['bike-nmax-1.jpg', 'bike-nmax-2.jpg', 'bike-nmax-3.jpg'], owner: '' }
+};
+
+const SHOP_SAMPLES = [
+  { id: 's0', sale_type: '중고', brand: '제주목장', model: '백마 (1마력)', year: 2023, cc: 1, mileage: 100, price: 990, price_text: '990만원', doc_status: '혈통서 보유', status: '판매중', is_sample: true, photo_files: ['horse-sample.jpg'], memo: '사장님이 말 사진 올리시면 진짜 말이 올라갑니다 🐴 (테스트 샘플)' },
+  { id: 's1', sale_type: '중고', brand: '혼다', model: '포르자 750 (흰색)', year: 2021, cc: 745, mileage: 18400, price: 10000, price_text: '1억원', doc_status: '폐지완료', status: '판매중', is_sample: true, memo: '이정권 사장님 애마라 비쌈 😎 · 펄 화이트 풀옵션' },
+  { id: 's2', sale_type: '중고', brand: '야마하', model: 'X맥스 300', year: 2023, cc: 292, mileage: 8700, price: 560, price_text: '560만원', doc_status: '폐지완료', status: '예약중', is_sample: true, memo: '무광 그레이 · 원주인 1인, 순정 상태. 고속 주행 안정감 좋은 맥시 스쿠터입니다.' },
+  { id: 's3', sale_type: '중고', brand: '혼다', model: 'PCX 125', year: 2023, cc: 125, mileage: 12400, price: 285, price_text: '285만원', doc_status: '폐지완료', status: '판매중', is_sample: true, memo: '연료 1리터로 45km · 엔진 오일·브레이크 패드 신품 교체 완료. 배달용으로 바로 투입 가능.' },
+  { id: 's4', sale_type: '중고', brand: '야마하', model: '엔맥스 125', year: 2022, cc: 125, mileage: 18500, price: 265, price_text: '265만원', doc_status: '폐지완료', status: '판매중', is_sample: true, memo: 'ABS 모델 · 타이어 앞뒤 80% 이상. 좁은 골목 많은 평산동 배달에 편한 차체입니다.' }
+];
+
+const SHOP = window.SHOP = {
+  bikes: [], inquiries: [], live: null, filter: '전체',
+  idx: 0, drag: null, detail: null, slide: 0,
+  pin: '', pinDefault: false, admin: null, adminOpen: {}, confirm: {}, edit: null, cEdit: null,
+  form: { sale_type: '중고', brand: '', doc_status: '폐지완료', status: '판매중', photos: [] }
+};
+let pinFails = 0, pinLockUntil = 0, pinLockTimer = null;
+let toastTimer = null;
+
+function $(id) { return document.getElementById(id); }
+function escHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function priceText(b) {
+  if (b && b.price_text) return b.price_text;
+  const n = Number(b && b.price);
+  if (!isFinite(n) || n <= 0) return '-';
+  if (n >= 10000) {
+    const eok = Math.floor(n / 10000), rest = n % 10000;
+    return rest ? eok.toLocaleString() + '억 ' + rest.toLocaleString() + '만원' : eok.toLocaleString() + '억원';
+  }
+  return n.toLocaleString() + '만원';
+}
+function shortDate(s) {
+  const raw = String(s || '');
+  const m = raw.match(/(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return raw.slice(0, 5);
+  return Number(m[2]) + '/' + Number(m[3]);
+}
+function toast(msg, isErr) {
+  const el = $('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'toast on' + (isErr ? ' err' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = 'toast' + (isErr ? ' err' : ''); }, 2800);
+}
+
+/* ─────────────────────────── 데이터 ─────────────────────────── */
+function sampleMeta(b) { return SAMPLE_META[b.brand + '|' + b.model] || null; }
+
+function bikePhotos(b) {
+  if (Array.isArray(b.photo_files) && b.photo_files.length) return b.photo_files.slice();
+  const meta = sampleMeta(b);
+  return meta ? meta.photos.slice() : [];
+}
+function bikeOwner(b) {
+  if (b.is_sample) {
+    const meta = sampleMeta(b);
+    if (meta && meta.owner) return meta.owner;
+  }
+  return '';
+}
+function statusCls(st) { return st === '판매중' ? 'st0' : (st === '예약중' ? 'st1' : 'st2'); }
+
+/* 말처럼 km 로 읽히지 않는 샘플은 화면 문구를 따로 준다 */
+function mileageText(b) {
+  const meta = sampleMeta(b);
+  if (meta && meta.mileage_text) return meta.mileage_text;
+  const n = Number(b && b.mileage);
+  return isFinite(n) ? n.toLocaleString() + 'km' : '-';
+}
+function ccText(b) {
+  const meta = sampleMeta(b);
+  if (meta && meta.cc_text) return meta.cc_text;
+  return String(b && b.cc != null ? b.cc : '-') + 'cc';
+}
+
+function applyShopState(shop) {
+  if (shop && Array.isArray(shop.bikes)) {
+    SHOP.bikes = shop.bikes;
+    SHOP.inquiries = Array.isArray(shop.inquiries) ? shop.inquiries : [];
+    SHOP.live = !!shop.live;
+  } else {
+    SHOP.bikes = SHOP_SAMPLES.map(b => Object.assign({}, b));
+    SHOP.inquiries = [];
+    SHOP.live = false;
+  }
+  if (!SHOP.bikes.length) SHOP.bikes = SHOP_SAMPLES.map(b => Object.assign({}, b));
+  if (SHOP.detail) {
+    const fresh = SHOP.bikes.filter(b => String(b.id) === String(SHOP.detail.id))[0];
+    if (fresh) { SHOP.detail = fresh; renderDetail(fresh); }
+    else closeDetail();
+  }
+  renderShop();
+}
+
+async function refreshShop() {
+  try {
+    const res = await fetch('api/shop/load');
+    if (!res.ok) throw new Error('http ' + res.status);
+    const data = await res.json();
+    if (data && data.shop && Array.isArray(data.shop.bikes)) applyShopState(data.shop);
+    else if (!SHOP.bikes.length) applyShopState(null);
+    else { SHOP.live = false; renderLive(); }
+  } catch (e) {
+    if (!SHOP.bikes.length) applyShopState(null);
+    else { SHOP.live = false; renderLive(); }
+  }
+}
+
+/* ─────────────────────────── 회전판 ─────────────────────────── */
+function renderLive() {
+  const el = $('live'), txt = $('liveText');
+  if (!el || !txt) return;
+  if (SHOP.live) {
+    el.className = 'live';
+    txt.textContent = SHOP.bikes.length + '대 매물 · 지금 상태 그대로 보여 드립니다';
+  } else {
+    el.className = 'live off';
+    txt.textContent = '쇼룸 서버 연결 대기 중 — 예시 샘플로 보여 드립니다';
+  }
+}
+
+function renderFilters() {
+  const box = $('hdFilters');
+  if (!box) return;
+  const names = ['전체', '판매중', '예약중', '판매완료'];
+  box.innerHTML = names.map(n => {
+    const cnt = n === '전체' ? SHOP.bikes.length : SHOP.bikes.filter(b => b.status === n).length;
+    return '<button class="chip' + (SHOP.filter === n ? ' on' : '') + '" type="button" onclick="setFilter(\'' + n + '\')">' +
+      n + '<span class="n">' + cnt + '</span></button>';
+  }).join('');
+}
+
+function shopRows() {
+  return SHOP.filter === '전체' ? SHOP.bikes : SHOP.bikes.filter(b => b.status === SHOP.filter);
+}
+
+function cardHtml(b) {
+  const shots = bikePhotos(b);
+  const owner = bikeOwner(b);
+  const img = shots.length
+    ? '<img src="' + escHtml(shots[0]) + '" alt="' + escHtml(b.brand + ' ' + b.model) + '" onerror="this.style.opacity=\'0.12\'" />'
+    : '<div style="display:grid;place-items:center;height:100%;font-size:30px;color:#D6DAE0;">🏍️</div>';
+  return '<article class="tt-card" data-id="' + escHtml(String(b.id)) + '" onclick="pickCard(this)">' + img +
+    '<div class="tt-badges">' +
+      '<span class="badge ' + statusCls(b.status) + '">' + escHtml(b.status) + '</span>' +
+      '<span class="badge sale">' + escHtml(b.sale_type) + '</span>' +
+      (owner ? '<span class="badge owner">🏷️ 주인: ' + escHtml(owner) + '</span>' : '') +
+    '</div>' +
+    '<div class="tt-plate"><span class="nm">' + escHtml(b.model) + '</span><span class="pr">' + escHtml(priceText(b)) + '</span></div>' +
+    '</article>';
+}
+
+function buildTurntable() {
+  const ring = $('ttRing');
+  if (!ring) return;
+  const rows = shopRows();
+  $('ttTotal').textContent = rows.length;
+  if (!rows.length) {
+    ring.innerHTML = '';
+    $('ttNow').textContent = '0';
+    const open = $('ttOpen');
+    open.disabled = true;
+    open.innerHTML = '볼 수 있는 매물이 없습니다<small>다른 상태를 눌러 보세요</small>';
+    open.onclick = null;
+    return;
+  }
+  const open = $('ttOpen');
+  open.disabled = false;
+  if (SHOP.idx >= rows.length) SHOP.idx = 0;
+  ring.innerHTML = rows.map(cardHtml).join('');
+  ring.dataset.n = String(rows.length);
+  updateTurntable(0);
+  open.onclick = function () { openDetail(); };
+}
+
+/* 무대 위 카드 정렬 — 가운데 카드 앞, 옆 카드는 비스듬히 뒤로 */
+/* 원형 오프셋: 어느 방향으로 돌아도 한 칸씩(최단 경로) 이어지게 — 0↔마지막에서 크게 휙 돌지 않는다 */
+function ringShift(i, pos, n) {
+  if (!(n > 1)) return 0;
+  const d = i - pos;
+  return ((d + n / 2) % n + n) % n - n / 2;
+}
+
+function updateTurntable(dragDx) {
+  const ring = $('ttRing');
+  if (!ring) return;
+  const n = Number(ring.dataset.n || 1);
+  const cards = Array.prototype.slice.call(ring.querySelectorAll('.tt-card'));
+  const pos = SHOP.idx - (dragDx || 0) / 130;
+  cards.forEach((el, i) => {
+    const d = ringShift(i, pos, n);
+    const ad = Math.abs(d);
+    const hidden = ad > 1.55;
+    const x = d * 176;
+    const z = -ad * 140;
+    el.style.transition = dragDx ? 'none' : '';
+    el.style.transform = 'translateX(' + x.toFixed(1) + 'px) translateZ(' + z.toFixed(1) + 'px) rotateY(' +
+      (-d * 20).toFixed(1) + 'deg) scale(' + Math.max(0.6, 1 - ad * 0.14).toFixed(3) + ')';
+    el.style.opacity = hidden ? '0' : (ad < 0.5 ? '1' : String(Math.max(0.14, 0.5 - (ad - 0.5) * 0.3)));
+    el.style.pointerEvents = hidden ? 'none' : 'auto';
+    el.style.zIndex = String(100 - Math.round(ad * 10));
+    el.classList.toggle('front', ad < 0.5);
+  });
+  $('ttNow').textContent = String(SHOP.idx + 1);
+  const rows = shopRows();
+  const cur = rows[SHOP.idx];
+  if (cur) {
+    $('ttOpenSub').textContent = cur.brand + ' ' + cur.model + ' · 사진 ' + bikePhotos(cur).length + '장';
+  }
+}
+
+function turn(d) {
+  const rows = shopRows();
+  if (!rows.length) return;
+  // 첫 카드의 ‹ → 마지막, 마지막 카드의 › → 첫 카드: 양방향 360° 순환
+  SHOP.idx = (SHOP.idx + d + rows.length) % rows.length;
+  updateTurntable(0);
+}
+
+function pickCard(el) {
+  const ring = $('ttRing');
+  const cards = Array.prototype.slice.call(ring.querySelectorAll('.tt-card'));
+  const i = cards.indexOf(el);
+  if (i < 0) return;
+  if (i === SHOP.idx) { openDetail(); return; }
+  SHOP.idx = i;
+  updateTurntable(0);
+}
+
+(function bindTurntableDrag() {
+  const stage = $('ttStage');
+  if (!stage) return;
+  let startX = 0, startY = 0, dx = 0, active = false, moved = false, pid = null;
+  stage.addEventListener('pointerdown', function (e) {
+    active = true; moved = false; startX = e.clientX; startY = e.clientY; dx = 0; pid = e.pointerId;
+    try { stage.setPointerCapture(e.pointerId); } catch (err) { /* 구형 웹뷰 */ }
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!active) return;
+    dx = e.clientX - startX;
+    if (Math.abs(dx) > 6) moved = true;
+    if (moved) updateTurntable(dx);
+  });
+  const finish = function () {
+    if (!active) return;
+    active = false;
+    try { if (pid != null && stage.hasPointerCapture(pid)) stage.releasePointerCapture(pid); } catch (err) {}
+    pid = null;
+    const rows = shopRows();
+    if (!rows.length) return;
+    if (Math.abs(dx) > 30) {
+      // 왼쪽으로 넘기면 다음, 오른쪽으로 넘기면 이전 — 끝에서는 반대편으로 이어서 순환
+      SHOP.idx = dx < 0 ? (SHOP.idx + 1) % rows.length : (SHOP.idx - 1 + rows.length) % rows.length;
+    }
+    updateTurntable(0);
+    setTimeout(function () { moved = false; }, 60);
+  };
+  stage.addEventListener('pointerup', finish);
+  stage.addEventListener('pointercancel', finish);
+  stage.addEventListener('click', function (e) {
+    if (moved) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
+})();
+
+function setFilter(value) {
+  SHOP.filter = value;
+  SHOP.idx = 0;
+  renderFilters();
+  buildTurntable();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderShop() {
+  renderLive();
+  renderFilters();
+  buildTurntable();
+  if (SHOP.detail) renderComments(SHOP.detail);
+}
+
+/* ─────────────────────────── 상세 ─────────────────────────── */
+function openDetail() {
+  const rows = shopRows();
+  const b = rows[SHOP.idx];
+  if (!b) return;
+  SHOP.detail = b;
+  SHOP.slide = 0;
+  renderDetail(b);
+  $('ttWrap').classList.add('tt-off');
+  $('dt').classList.add('on');
+  document.body.classList.add('in-detail');
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function closeDetail() {
+  SHOP.detail = null;
+  $('dt').classList.remove('on');
+  $('ttWrap').classList.remove('tt-off');
+  document.body.classList.remove('in-detail');
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function renderDetail(b) {
+  const shots = bikePhotos(b);
+  const owner = bikeOwner(b);
+  $('dtCrumb').textContent = b.brand + ' ' + b.model;
+
+  const track = $('dtTrack');
+  const loop = shots.length > 1;
+  SHOP.gal = { loop: loop, n: shots.length, seq: loop ? shots.length + 2 : shots.length };
+  SHOP.slide = 0;
+  if (shots.length) {
+    // 양 끝에 같은 사진을 하나씩 복제해 붙인다 — 첫/마지막에서도 끊김 없이 한 칸씩 이어진다
+    const seq = loop ? [shots[shots.length - 1]].concat(shots, [shots[0]]) : shots;
+    track.innerHTML = seq.map(function (src, i) {
+      const real = loop ? (i === 0 ? shots.length : (i === seq.length - 1 ? 1 : i)) : i + 1;
+      const clone = loop && (i === 0 || i === seq.length - 1);
+      return '<img src="' + escHtml(src) + '" alt="' + escHtml(b.model + ' 사진 ' + real) + '"' +
+        (clone ? ' data-clone="1"' : '') + ' />';
+    }).join('');
+  } else {
+    track.innerHTML = '<div style="flex:0 0 100%;display:grid;place-items:center;aspect-ratio:16/10;color:#AEB4BC;font-size:11.5px;font-weight:700;">🏍️ 사진 준비 중</div>';
+  }
+  SHOP.gal = SHOP.gal || {};
+  document.querySelectorAll('#dt .dt-arrow').forEach(function (el) { el.style.display = loop ? '' : 'none'; });
+
+  const dots = $('dtDots');
+  dots.innerHTML = shots.length > 1 ? shots.map((s, i) => '<span class="dt-dot' + (i === 0 ? ' on' : '') + '"></span>').join('') : '';
+  dots.style.display = shots.length > 1 ? 'flex' : 'none';
+
+  $('dtBadges').innerHTML =
+    '<span class="badge ' + statusCls(b.status) + '">' + escHtml(b.status) + '</span>' +
+    '<span class="badge sale">' + escHtml(b.sale_type) + '</span>';
+
+  $('dtBrand').textContent = b.brand;
+  $('dtModel').textContent = b.model;
+  $('dtPrice').textContent = priceText(b);
+  $('dtOwner').innerHTML = owner ? '<span class="tag">🏷️ 주인: ' + escHtml(owner) + '</span>' : '';
+  $('dtSpec').innerHTML =
+    '<div><span>연식</span><b>' + escHtml(b.year) + '년</b></div>' +
+    '<div><span>배기량</span><b>' + escHtml(ccText(b)) + '</b></div>' +
+    '<div><span>주행거리</span><b>' + escHtml(mileageText(b)) + '</b></div>' +
+    '<div><span>서류</span><b>' + escHtml(b.doc_status) + '</b></div>';
+  $('dtMemo').innerHTML = b.memo ? '🛠 ' + escHtml(b.memo) : '🛠 정비 메모가 아직 없습니다.';
+
+  track.scrollLeft = 0;
+  track.onscroll = galOnScroll;
+  requestAnimationFrame(function () { galSnap(loop ? 1 : 0); });
+  renderComments(b);
+}
+
+/* ─────────── 상세 사진 갤러리: 양방향 무한 순환 ─────────── */
+function galState() {
+  const track = $('dtTrack');
+  const g = SHOP.gal || {};
+  const seq = track ? track.children.length : 0;
+  return { track: track, w: track ? (track.clientWidth || 1) : 1,
+           loop: !!g.loop, n: Number(g.n || 0), seq: Number(g.seq || seq) };
+}
+
+function galPaint() {
+  const s = galState();
+  if (!s.track || s.n < 1) return 0;
+  const k = Math.round(s.track.scrollLeft / s.w);
+  const logical = s.loop ? ((k - 1) % s.n + s.n) % s.n : Math.max(0, Math.min(s.n - 1, k));
+  SHOP.slide = logical;
+  const dots = document.querySelectorAll('#dtDots .dt-dot');
+  for (let i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i === logical);
+  return k;
+}
+
+let galTimer = null;
+function galOnScroll() {
+  galPaint();
+  clearTimeout(galTimer);
+  galTimer = setTimeout(galSettle, 150);
+}
+
+/* 복제 사진에 멈추면 같은 사진의 실제 위치로 순간이동 — 보이는 것은 그대로 */
+function galSettle() {
+  const s = galState();
+  if (!s.track || !s.loop) return;
+  const k = Math.round(s.track.scrollLeft / s.w);
+  if (k <= 0) s.track.scrollLeft = s.n * s.w;
+  else if (k >= s.seq - 1) s.track.scrollLeft = s.w;
+}
+
+function galSnap(k) {
+  const s = galState();
+  if (!s.track) return;
+  s.track.scrollLeft = k * s.w;
+  galPaint();
+  if (s.w <= 2) {
+    // 아직 레이아웃 전이면 한 프레임 뒤에 다시 잡는다
+    setTimeout(function () {
+      const t = galState();
+      if (!t.track) return;
+      t.track.scrollLeft = k * t.w;
+      galPaint();
+    }, 80);
+  }
+}
+
+function slidePhoto(d) {
+  const tr = $('dtTrack');
+  if (!tr) return;
+  const w = tr.clientWidth || 1;
+  const s = galState();
+  if (s.loop) {
+    // 어느 쪽이든 한 칸만 움직인 뒤, 복제 사진에 닿으면 실제 위치로 이어 준다
+    const target = Math.max(0, Math.min(s.seq - 1, Math.round(tr.scrollLeft / w) + d));
+    tr.scrollTo({ left: target * w, behavior: 'smooth' });
+    return;
+  }
+  const max = tr.children.length - 1;
+  let i = Math.round(tr.scrollLeft / w) + d;
+  i = Math.max(0, Math.min(max, i));
+  tr.scrollTo({ left: i * w, behavior: 'smooth' });
+}
+
+function askNow() {
+  const el = $('cfBody');
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(function () { try { el.focus(); } catch (e) {} }, 320);
+}
+
+/* ─────────────────────────── 댓글 ─────────────────────────── */
+function bikeComments(b) {
+  const title = b.brand + ' ' + b.model;
+  return SHOP.inquiries.filter(q => {
+    if (q.bike_id && b.id && String(q.bike_id) === String(b.id)) return true;
+    return !q.bike_id && q.bike_title === title;
+  }).slice().sort((a, c) => String(a.created_at).localeCompare(String(c.created_at)));
+}
+
+function commentHtml(q) {
+  const locked = !!q.is_secret;
+  const qid = String(q.id);
+  const editing = SHOP.cEdit && String(SHOP.cEdit.id) === qid ? SHOP.cEdit.mode : '';
+  const body = locked
+    ? '<span class="secret">🔒 비밀 댓글입니다. (사장님만 확인)</span>'
+    : escHtml(q.content || '');
+  let html = '<div class="cmt-item" data-id="' + escHtml(qid) + '">';
+
+  if (editing === 'edit' || editing === 'delete') {
+    const pinRow = '<div class="row">' +
+      '<input class="in pin" id="cePin' + escHtml(qid) + '" type="password" inputmode="numeric" maxlength="4" placeholder="비번 4자리" />' +
+      (editing === 'edit'
+        ? '<button class="btn go" type="button" onclick="commentSave(\'' + escHtml(qid) + '\')">저장</button>'
+        : '<button class="btn del" type="button" onclick="commentDelete(\'' + escHtml(qid) + '\')">삭제</button>') +
+      '<button class="btn" type="button" onclick="commentCancel()">취소</button>' +
+      '</div>';
+    if (editing === 'edit') {
+      html += '<div class="cmt-edit">' +
+        '<input class="in" id="ceInput' + escHtml(qid) + '" type="text" maxlength="500" value="' +
+          escHtml(locked ? '' : (q.content || '')) + '" placeholder="내용을 고쳐 주세요" />' +
+        pinRow +
+        '<div class="hint">작성할 때 넣은 비밀번호 4자리를 넣어야 저장됩니다.' +
+          (locked ? ' 비밀 댓글은 내용이 가려져 있어 다시 적어 주세요.' : '') + '</div>' +
+        '</div>';
+    } else {
+      html += '<div class="cmt-edit">' +
+        '<div class="hint">정말 삭제할까요? 작성할 때 넣은 비밀번호 4자리를 넣어 주세요.</div>' +
+        pinRow + '</div>';
+    }
+  } else {
+    html += '<div class="cmt-line">' +
+      '<span class="who">' + escHtml(q.writer || '방문자') + '</span>' +
+      '<span class="when">' + escHtml(shortDate(q.created_at)) + '</span>' + body +
+      '</div>';
+  }
+
+  if (!locked && q.reply_text) {
+    html += '<div class="cmt-reply">' +
+      '<span class="who">90바이크 사장님</span>' +
+      '<span class="when">' + escHtml(shortDate(q.replied_at)) + '</span>' + escHtml(q.reply_text) +
+      '</div>';
+  }
+  if (!editing) {
+    html += '<div class="cmt-tools">' +
+      '<button class="cmt-tool" type="button" onclick="commentEdit(\'' + escHtml(qid) + '\')">수정</button>' +
+      '<button class="cmt-tool danger" type="button" onclick="commentAskDelete(\'' + escHtml(qid) + '\')">삭제</button>' +
+      '</div>';
+  }
+  return html + '</div>';
+}
+
+/* ── 댓글 수정·삭제 (작성 비밀번호 확인) ── */
+function commentEdit(id) {
+  SHOP.cEdit = { id: String(id), mode: 'edit' };
+  renderComments(SHOP.detail);
+  const el = $('ceInput' + id);
+  if (el) { try { el.focus(); } catch (e) {} }
+}
+function commentAskDelete(id) {
+  SHOP.cEdit = { id: String(id), mode: 'delete' };
+  renderComments(SHOP.detail);
+  const el = $('cePin' + id);
+  if (el) { try { el.focus(); } catch (e) {} }
+}
+function commentCancel() {
+  SHOP.cEdit = null;
+  renderComments(SHOP.detail);
+}
+function cePinOf(id) {
+  const el = $('cePin' + id);
+  return el ? String(el.value || '').replace(/\D/g, '') : '';
+}
+async function commentSave(id) {
+  const box = $('ceInput' + id);
+  const content = box ? String(box.value || '').trim() : '';
+  const pin = cePinOf(id);
+  if (content.length < 2) { toast('내용을 두 글자 이상 적어 주세요.', true); return; }
+  if (pin.length !== 4) { toast('작성할 때 넣은 비밀번호 4자리를 넣어 주세요.', true); return; }
+  try {
+    const res = await fetch('api/shop/inquiries/' + encodeURIComponent(id) + '/edit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ content: content, pin: pin })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || '수정하지 못했어요.');
+    SHOP.cEdit = null;
+    toast('✏️ 댓글을 고쳤습니다.');
+    await refreshShop();
+  } catch (e) { toast(e.message || '수정하지 못했어요.', true); }
+}
+async function commentDelete(id) {
+  const pin = cePinOf(id);
+  if (pin.length !== 4) { toast('작성할 때 넣은 비밀번호 4자리를 넣어 주세요.', true); return; }
+  try {
+    const res = await fetch('api/shop/inquiries/' + encodeURIComponent(id) + '/delete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pin: pin })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || '삭제하지 못했어요.');
+    SHOP.cEdit = null;
+    toast('🗑 댓글을 삭제했습니다.');
+    await refreshShop();
+  } catch (e) { toast(e.message || '삭제하지 못했어요.', true); }
+}
+
+function renderComments(b) {
+  const box = $('cmtList');
+  if (!box) return;
+  const list = bikeComments(b);
+  $('cmtCount').textContent = String(list.length);
+  box.innerHTML = list.length
+    ? list.map(commentHtml).join('')
+    : '<div class="cmt-empty">아직 댓글이 없습니다.<br/>시승·구매 문의를 첫 댓글로 남겨 주세요.</div>';
+}
+
+async function sendComment() {
+  const nameEl = $('cfName'), phoneEl = $('cfPhone'), bodyEl = $('cfBody'), warnEl = $('cfWarn'), btn = $('cfSend');
+  const b = SHOP.detail;
+  if (!b) return;
+  const body = (bodyEl.value || '').trim();
+  const phone = (phoneEl.value || '').trim();
+  const digits = phone.replace(/\D/g, '');
+  const fail = msg => { warnEl.textContent = msg; };
+  warnEl.textContent = '';
+  if (body.length < 2) return fail('두 글자 이상 적어 주세요');
+  if (digits.length < 9 || digits.length > 11) return fail('연락처를 확인해 주세요');
+  const pinEl = $('cfPin');
+  const editPin = (pinEl ? pinEl.value : '').replace(/\D/g, '');
+  const isSecret = !!$('cfSecret').checked;
+  if (isSecret && editPin.length !== 4) return fail('비밀 댓글은 비밀번호 4자리를 넣어 주세요');
+
+  btn.disabled = true;
+  btn.textContent = '…';
+  try {
+    const res = await fetch('api/shop/inquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        bike_id: b.id,
+        bike_title: b.brand + ' ' + b.model,
+        writer: (nameEl.value || '').trim() || '방문자',
+        phone: digits,
+        content: body,
+        is_secret: isSecret,
+        edit_pin: editPin
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || '댓글을 남기지 못했어요.');
+    bodyEl.value = '';
+    $('cfPhone').value = '';
+    if (pinEl) pinEl.value = '';
+    toast(isSecret ? '🔒 비밀 댓글로 남겼습니다. 사장님만 확인합니다.' : '댓글을 남겼습니다. 사장님이 확인 후 답글을 답니다.');
+    await refreshShop();
+  } catch (e) {
+    fail(e.message || '잠시 뒤 다시 시도해 주세요');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '등록';
+  }
+}
+
+/* ─────────────────────────── 사장님 관리 ─────────────────────────── */
+/* ── 사장님 비밀번호: 영문·숫자 4~20자, 5번 틀리면 60초 잠금 ── */
+function pinLockLeft() {
+  return pinLockUntil ? Math.max(0, Math.ceil((pinLockUntil - Date.now()) / 1000)) : 0;
+}
+
+function paintPinLock() {
+  const left = pinLockLeft();
+  const input = $('pinInput'), go = $('pinGo');
+  if (left > 0) {
+    if (input) input.disabled = true;
+    if (go) { go.disabled = true; go.textContent = left + '초'; }
+    $('pinErr').textContent = '비밀번호를 5번 틀렸습니다. ' + left + '초 뒤에 다시 시도해 주세요.';
+    if (!pinLockTimer) {
+      pinLockTimer = setInterval(function () {
+        if (pinLockLeft() > 0) { paintPinLock(); return; }
+        clearInterval(pinLockTimer); pinLockTimer = null;
+        pinLockUntil = 0; pinFails = 0;
+        const i = $('pinInput'), g = $('pinGo');
+        if (i) i.disabled = false;
+        if (g) { g.disabled = false; g.textContent = '확인'; }
+        $('pinErr').textContent = '';
+      }, 1000);
+    }
+    return;
+  }
+  if (input) input.disabled = false;
+  if (go) { go.disabled = false; go.textContent = '확인'; }
+}
+
+function paintAdminBanner() {
+  const el = $('pinBanner');
+  if (!el) return;
+  el.classList.toggle('on', !!SHOP.pinDefault);
+}
+
+function openAdmin() {
+  const layer = $('adm');
+  if (!layer) return;
+  layer.classList.add('open');
+  document.documentElement.style.overflow = 'hidden';
+  $('admBody').scrollTop = 0;
+  if (SHOP.pin) adminEnter(); else showPinScreen();
+}
+
+function closeAdmin() {
+  const layer = $('adm');
+  if (!layer) return;
+  layer.classList.remove('open');
+  document.documentElement.style.overflow = '';
+}
+
+function showPinScreen() {
+  $('pinWrap').style.display = 'block';
+  $('admMain').style.display = 'none';
+  $('admLogout').style.display = 'none';
+  $('admSub').textContent = '90바이크 쇼룸';
+  const input = $('pinInput');
+  if (input) { input.value = ''; input.type = 'password'; }
+  $('pinErr').textContent = '';
+  paintPinLock();
+  if (input && !input.disabled) { try { input.focus(); } catch (e) {} }
+}
+
+async function pinSubmit() {
+  if (pinLockLeft() > 0) { paintPinLock(); return; }
+  const el = $('pinInput'), go = $('pinGo');
+  const pin = (el ? el.value : '').trim();
+  if (!pin) { $('pinErr').textContent = '비밀번호를 넣어 주세요.'; return; }
+  $('pinErr').textContent = '';
+  if (go) { go.disabled = true; go.textContent = '…'; }
+  try {
+    const res = await fetch('api/shop/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Shop-Pin': pin }
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 429) {
+      pinLockUntil = Date.now() + (Number(data.retry_after || 60) * 1000);
+      paintPinLock();
+      return;
+    }
+    if (!res.ok) throw new Error(data.error || '비밀번호가 맞지 않습니다.');
+    SHOP.pin = pin;
+    SHOP.pinDefault = !!data.pin_is_default;
+    pinFails = 0; pinLockUntil = 0;
+    if (el) el.value = '';
+    adminEnter();
+    await adminLoad();
+  } catch (e) {
+    pinFails += 1;
+    if (pinFails >= 5) pinLockUntil = Date.now() + 60000;
+    if (el) el.value = '';
+    $('pinErr').textContent = pinLockLeft() > 0 ? '' :
+      (e.message || '비밀번호가 맞지 않습니다.') + ' (' + pinFails + '/5)';
+    paintPinLock();
+    if (go && pinLockLeft() === 0) { go.disabled = false; go.textContent = '확인'; }
+  }
+}
+
+function adminEnter() {
+  $('pinWrap').style.display = 'none';
+  $('admMain').style.display = 'block';
+  $('admLogout').style.display = 'inline-block';
+  $('admSub').textContent = '매물 · 댓글 관리';
+  paintAdminBanner();
+  renderFormPhotos();
+}
+
+/* ── 비밀번호 변경 ── */
+async function adminChangePin() {
+  const err = $('pinChangeErr'), btn = $('pinChangeBtn');
+  const cur = ($('pinCur').value || '').trim();
+  const a = ($('pinNew').value || '').trim();
+  const b = ($('pinNew2').value || '').trim();
+  err.textContent = '';
+  if (!cur) { err.textContent = '지금 쓰는 비밀번호를 넣어 주세요.'; return; }
+  if (cur !== SHOP.pin) { err.textContent = '현재 비밀번호가 맞지 않습니다.'; return; }
+  if (!/^[A-Za-z0-9]{4,20}$/.test(a)) { err.textContent = '새 비밀번호는 영문·숫자 4~20자로 정해 주세요.'; return; }
+  if (a !== b) { err.textContent = '새 비밀번호 확인이 서로 다릅니다.'; return; }
+  btn.disabled = true;
+  btn.textContent = '바꾸는 중…';
+  try {
+    const res = await fetch('api/shop/admin/pin', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Shop-Pin': SHOP.pin },
+      body: JSON.stringify({ new_pin: a })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || '비밀번호를 바꾸지 못했습니다.');
+    SHOP.pin = a;
+    SHOP.pinDefault = (a === '9090');
+    paintAdminBanner();
+    ['pinCur', 'pinNew', 'pinNew2'].forEach(function (id) { const el = $(id); if (el) el.value = ''; });
+    toast('🔐 비밀번호를 바꿨습니다. 다음부터 새 비밀번호로 들어오세요.');
+  } catch (e) {
+    err.textContent = e.message || '비밀번호를 바꾸지 못했습니다.';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '비밀번호 바꾸기';
+  }
+}
+
+function adminLogout() {
+  SHOP.pin = '';
+  SHOP.pinDefault = false;
+  SHOP.admin = null;
+  SHOP.adminOpen = {};
+  paintAdminBanner();
+  showPinScreen();
+}
+
+async function adminLoad() {
+  try {
+    const res = await fetch('api/shop/admin/state', { headers: { 'X-Shop-Pin': SHOP.pin } });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) { adminLogout(); toast(data.error || '다시 PIN을 넣어 주세요.', true); return; }
+    if (!res.ok) throw new Error(data.error || '관리 화면을 열지 못했어요.');
+    SHOP.admin = data;
+    SHOP.pinDefault = !!data.pin_is_default;
+    paintAdminBanner();
+    renderAdminBikes();
+    renderAdminInquiries();
+    if (Array.isArray(data.bikes)) {
+      SHOP.bikes = data.bikes;
+      renderLive(); renderFilters(); buildTurntable();
+    }
+  } catch (e) {
+    toast(e.message || '관리 화면을 열지 못했어요.', true);
+  }
+}
+
+function adminTab(name, keepEdit) {
+  if (name === 'new' && !keepEdit && SHOP.edit) resetBikeForm();
+  document.querySelectorAll('.adm-tab').forEach(t => t.classList.toggle('on', t.dataset.tab === name));
+  $('panelNew').classList.toggle('on', name === 'new');
+  $('panelManage').classList.toggle('on', name === 'manage');
+  $('panelInq').classList.toggle('on', name === 'inq');
+  $('panelSecurity').classList.toggle('on', name === 'security');
+  if (name === 'security') {
+    const err = $('pinChangeErr');
+    if (err) err.textContent = '';
+  }
+  $('admBody').scrollTop = 0;
+}
+
+function confirmTap(key) {
+  const now = Date.now();
+  if (SHOP.confirm[key] && now - SHOP.confirm[key] < 3200) {
+    delete SHOP.confirm[key];
+    return true;
+  }
+  SHOP.confirm[key] = now;
+  setTimeout(() => {
+    if (SHOP.confirm[key] === now) { delete SHOP.confirm[key]; renderAdminBikes(); renderAdminInquiries(); }
+  }, 3300);
+  return false;
+}
+
+function renderAdminBikes() {
+  const box = $('admBikeList');
+  if (!box) return;
+  const bikes = (SHOP.admin && SHOP.admin.bikes) || SHOP.bikes || [];
+  if (!bikes.length) {
+    box.innerHTML = '<div class="ad-empty">올라온 매물이 없습니다.<br/>「매물 등록」에서 첫 매물을 올려 보세요.</div>';
+    return;
+  }
+  box.innerHTML = bikes.map(b => {
+    const delKey = 'bike:' + b.id;
+    const delLabel = SHOP.confirm[delKey] ? '정말 삭제?' : '🗑 삭제';
+    const shots = Number(b.photo_count || 0);
+    return '<div class="ad-row">' +
+      '<div class="ad-row-top">' +
+        '<span class="ad-row-name">' + escHtml(b.brand) + ' ' + escHtml(b.model) + '</span>' +
+        '<span class="ad-pill ' + statusCls(b.status) + '">' + escHtml(b.status) + '</span>' +
+        (b.is_sample ? '<span class="ad-pill sample">예시 샘플</span>' : '') +
+      '</div>' +
+      '<div class="ad-meta">' + escHtml(b.sale_type) + ' · ' + escHtml(b.year) + '년 · ' + escHtml(b.cc) + 'cc · ' +
+        Number(b.mileage || 0).toLocaleString() + 'km · ' + escHtml(priceText(b)) + (shots ? ' · 사진 ' + shots + '장' : '') + '</div>' +
+      '<div class="ad-btns">' +
+        ['판매중', '예약중', '판매완료'].map(s => '<button class="ad-btn' + (b.status === s ? ' on' : '') +
+          '" type="button" onclick="adminSetStatus(' + b.id + ',\'' + s + '\')">' + s + '</button>').join('') +
+      '</div>' +
+      '<div class="ad-btns">' +
+        '<button class="ad-btn" type="button" onclick="adminEditBike(' + b.id + ')">✏️ 수정</button>' +
+        '<button class="ad-btn" type="button" onclick="adminBump(' + b.id + ')">⬆️ 끌어올리기</button>' +
+        '<button class="ad-btn danger' + (SHOP.confirm[delKey] ? ' on' : '') + '" type="button" onclick="adminDeleteBike(' + b.id + ')">' + delLabel + '</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function renderAdminInquiries() {
+  const box = $('admInqList');
+  if (!box) return;
+  const list = (SHOP.admin && SHOP.admin.inquiries) || [];
+  if (!list.length) {
+    box.innerHTML = '<div class="ad-empty">아직 댓글이 없습니다.<br/>손님이 쇼룸에서 댓글을 남기면 여기에 바로 뜹니다.</div>';
+    return;
+  }
+  box.innerHTML = list.map(q => {
+    const delKey = 'inq:' + q.id;
+    const delLabel = SHOP.confirm[delKey] ? '정말 삭제?' : '🗑 삭제';
+    const tel = (q.phone || '').replace(/\D/g, '');
+    const open = !!SHOP.adminOpen[q.id];
+    const hasReply = !!(q.reply_text || '').trim();
+    const replyBlock = hasReply
+      ? '<div class="ad-reply"><div class="lbl">🏍️ 사장님 답글' + (q.replied_at ? ' · ' + escHtml(q.replied_at) : '') + '</div><div class="txt">' + escHtml(q.reply_text) + '</div></div>'
+      : '';
+    const editor = open
+      ? '<textarea class="f-area" id="adReplyInput' + q.id + '" maxlength="400" style="margin-top:8px;" placeholder="예) 내일 오후 2시 시승 예약 잡아 드렸습니다!">' + escHtml(q.reply_text || '') + '</textarea>' +
+        '<div class="ad-btns"><button class="ad-btn on" type="button" onclick="adminSaveReply(' + q.id + ')">답글 저장</button>' +
+        '<button class="ad-btn" type="button" onclick="adminToggleReply(' + q.id + ')">닫기</button></div>'
+      : '';
+    return '<div class="ad-row">' +
+      '<div class="ad-row-top">' +
+        '<span class="ad-row-name">' + escHtml(q.writer || '방문자') + '</span>' +
+        (q.is_secret ? '<span class="ad-pill secret">🔒 비밀</span>' : '<span class="ad-pill st0">공개</span>') +
+        '<span class="ad-meta" style="margin-left:auto;">' + escHtml(q.created_at || '') + '</span>' +
+      '</div>' +
+      '<div class="ad-meta">' + escHtml(q.bike_title || '매물 전체 문의') + '</div>' +
+      '<div class="ad-body">' + escHtml(q.content || '') + '</div>' +
+      (tel ? '<a class="ad-phone" href="tel:' + tel + '">📞 ' + escHtml(q.phone) + '</a>' : '') +
+      replyBlock + editor +
+      '<div class="ad-btns">' +
+        '<button class="ad-btn on" type="button" onclick="adminToggleReply(' + q.id + ')">' + (hasReply ? '✍️ 답글 수정' : '✍️ 답글 달기') + '</button>' +
+        '<button class="ad-btn danger' + (SHOP.confirm[delKey] ? ' on' : '') + '" type="button" onclick="adminDeleteInquiry(' + q.id + ')">' + delLabel + '</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function adminToggleReply(id) {
+  SHOP.adminOpen[id] = !SHOP.adminOpen[id];
+  renderAdminInquiries();
+  if (SHOP.adminOpen[id]) {
+    const el = $('adReplyInput' + id);
+    if (el) { el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} }
+  }
+}
+
+async function adminSaveReply(id) {
+  const el = $('adReplyInput' + id);
+  const text = el ? el.value.trim() : '';
+  if (text.length < 2) { toast('답글을 두 글자 이상 적어 주세요.', true); return; }
+  try {
+    await adminPost('api/shop/admin/inquiries/' + id + '/reply', 'POST', { reply_text: text });
+    toast('🏍️ 사장님 답글을 저장했습니다.');
+    SHOP.adminOpen[id] = false;
+    await adminLoad();
+    await refreshShop();
+  } catch (e) { toast(e.message, true); }
+}
+
+async function adminPost(path, method, body) {
+  const res = await fetch(path, {
+    method: method || 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Shop-Pin': SHOP.pin },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401) { adminLogout(); throw new Error(data.error || '다시 PIN을 넣어 주세요.'); }
+  if (!res.ok) throw new Error(data.error || '처리하지 못했어요.');
+  return data;
+}
+
+async function adminSetStatus(id, status) {
+  try {
+    await adminPost('api/shop/admin/bikes/' + id + '/status', 'POST', { status: status });
+    toast('상태를 「' + status + '」로 바꿨습니다.');
+    await adminLoad();
+    await refreshShop();
+  } catch (e) { toast(e.message, true); }
+}
+
+async function adminBump(id) {
+  try {
+    await adminPost('api/shop/admin/bikes/' + id + '/bump', 'POST', {});
+    toast('⬆️ 맨 위로 끌어올렸습니다.');
+    await adminLoad();
+    await refreshShop();
+  } catch (e) { toast(e.message, true); }
+}
+
+async function adminDeleteBike(id) {
+  if (!confirmTap('bike:' + id)) { renderAdminBikes(); toast('한 번 더 누르면 삭제됩니다.', true); return; }
+  try {
+    await adminPost('api/shop/admin/bikes/' + id, 'DELETE');
+    toast('매물을 삭제했습니다.');
+    await adminLoad();
+    await refreshShop();
+  } catch (e) { toast(e.message, true); }
+}
+
+async function adminDeleteInquiry(id) {
+  if (!confirmTap('inq:' + id)) { renderAdminInquiries(); toast('한 번 더 누르면 삭제됩니다.', true); return; }
+  try {
+    await adminPost('api/shop/admin/inquiries/' + id, 'DELETE');
+    toast('댓글을 삭제했습니다.');
+    await adminLoad();
+    await refreshShop();
+  } catch (e) { toast(e.message, true); }
+}
+
+/* ── 매물 등록 ── */
+function selectChip(containerId, value) {
+  const box = $(containerId);
+  if (!box) return;
+  box.querySelectorAll('.f-chip').forEach(c => c.classList.toggle('on', c.dataset.v === value));
+}
+function pickSaleType(v) { SHOP.form.sale_type = v; selectChip('fSaleType', v); }
+function pickBrand(v) { SHOP.form.brand = v; selectChip('fBrand', v); }
+function pickDoc(v) { SHOP.form.doc_status = v; selectChip('fDoc', v); }
+function pickNewStatus(v) { SHOP.form.status = v; selectChip('fStatus', v); }
+
+function compressPhoto(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        let best = '';
+        [640, 560, 480, 400].forEach(max => {
+          const scale = Math.min(1, max / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+          const w = Math.max(1, Math.round((img.naturalWidth || max) * scale));
+          const h = Math.max(1, Math.round((img.naturalHeight || max) * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          let q = 0.80;
+          let data = canvas.toDataURL('image/jpeg', q);
+          while (data.length > 42000 && q > 0.42) {
+            q -= 0.08;
+            data = canvas.toDataURL('image/jpeg', q);
+          }
+          if (!best || data.length < best.length) best = data;
+          if (best.length <= 42000) return;
+        });
+        URL.revokeObjectURL(url);
+        resolve(best);
+      } catch (e) {
+        URL.revokeObjectURL(url);
+        reject(e);
+      }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('사진을 읽지 못했어요.')); };
+    img.src = url;
+  });
+}
+
+function renderFormPhotos() {
+  const box = $('fPhotos');
+  if (!box) return;
+  const shots = SHOP.form.photos;
+  if (!shots.length) {
+    box.innerHTML = '<div class="f-thumb">사진<br/>없음</div>';
+    return;
+  }
+  box.innerHTML = shots.map((d, i) =>
+    '<div class="f-thumb"><img src="' + d + '" alt="사진 ' + (i + 1) + '" />' +
+    '<button class="st" type="button" onclick="studioOne(' + i + ')" aria-label="스튜디오 배경으로 바꾸기">✨</button>' +
+    '<button class="rmv" type="button" onclick="removeFormPhoto(' + i + ')" aria-label="사진 빼기">✕</button></div>'
+  ).join('') + (shots.length < 4 ? '<div class="f-thumb">+ ' + (4 - shots.length) + '<br/>장</div>' : '');
+}
+
+function removeFormPhoto(i) {
+  SHOP.form.photos.splice(i, 1);
+  renderFormPhotos();
+  const nameEl = $('fFileName');
+  if (nameEl) nameEl.textContent = SHOP.form.photos.length ? SHOP.form.photos.length + '장 선택됨 (최대 4장)' : '여러 장 고르면 장마다 자동으로 줄여서 저장합니다 (최대 4장)';
+}
+
+async function onPhotoPick(ev) {
+  const files = Array.prototype.slice.call(ev.target.files || []);
+  if (!files.length) return;
+  const nameEl = $('fFileName');
+  const room = 4 - SHOP.form.photos.length;
+  if (room <= 0) {
+    nameEl.textContent = '사진은 최대 4장까지 올릴 수 있어요. 한 장을 빼고 다시 골라 주세요.';
+    ev.target.value = '';
+    return;
+  }
+  const picked = files.slice(0, room);
+  nameEl.textContent = picked.length + '장 줄이는 중…';
+  for (let i = 0; i < picked.length; i++) {
+    try {
+      let data = await compressPhoto(picked[i]);
+      if (window.studioOn && window.studioOn()) {
+        data = await window.studioConvert(data, { auto: true });
+      }
+      SHOP.form.photos.push(data);
+    } catch (e) {}
+  }
+  ev.target.value = '';
+  renderFormPhotos();
+  const total = SHOP.form.photos.reduce((s, d) => s + Math.round(d.length * 0.75 / 1024), 0);
+  nameEl.textContent = SHOP.form.photos.length + '장 선택됨 · 합계 약 ' + total + 'KB (자동 압축 완료)';
+}
+
+/* ── 매물 수정 ── */
+function setEditBanner() {
+  const editing = !!SHOP.edit;
+  const banner = $('fEditBanner'), head = $('fHead'), btn = $('fSave'), nameEl = $('fEditName');
+  if (banner) banner.style.display = editing ? 'flex' : 'none';
+  if (nameEl && editing) nameEl.textContent = SHOP.edit.model || '';
+  if (head) head.textContent = editing ? '✏️ 매물 수정' : '🏍️ 매물 올리기';
+  const stLabel = $('fStatusLabel');
+  if (stLabel) stLabel.textContent = editing ? '판매 상태' : '처음 상태';
+  if (btn) btn.textContent = editing ? '수정 내용 저장' : '매물 올리기';
+}
+
+function ensureChip(containerId, value, pickerName) {
+  if (!value) return;
+  const box = $(containerId);
+  if (!box) return;
+  const found = Array.prototype.slice.call(box.querySelectorAll('.f-chip'))
+    .some(c => c.dataset.v === value);
+  if (found) return;
+  const btn = document.createElement('button');
+  btn.className = 'f-chip';
+  btn.type = 'button';
+  btn.dataset.v = value;
+  btn.setAttribute('data-extra', '1');
+  btn.textContent = value;
+  btn.addEventListener('click', () => { if (typeof window[pickerName] === 'function') window[pickerName](value); });
+  box.appendChild(btn);
+}
+
+function clearExtraChips(containerId) {
+  const box = $(containerId);
+  if (!box) return;
+  Array.prototype.slice.call(box.querySelectorAll('.f-chip[data-extra="1"]'))
+    .forEach(c => c.remove());
+}
+
+function resetBikeForm() {
+  SHOP.edit = null;
+  ['fModel', 'fYear', 'fCc', 'fMileage', 'fPrice', 'fMemo'].forEach(id => {
+    const el = $(id);
+    if (el) el.value = '';
+  });
+  ['fPhoto', 'fPhotoCam'].forEach(function (id) {
+    const el = $(id);
+    if (el) el.value = '';
+  });
+  SHOP.form.sale_type = '중고';
+  SHOP.form.brand = '';
+  SHOP.form.doc_status = '폐지완료';
+  SHOP.form.status = '판매중';
+  SHOP.form.photos = [];
+  clearExtraChips('fBrand');
+  clearExtraChips('fDoc');
+  selectChip('fSaleType', '중고');
+  selectChip('fBrand', '');
+  selectChip('fDoc', '폐지완료');
+  selectChip('fStatus', '판매중');
+  const errEl = $('fErr');
+  if (errEl) errEl.textContent = '';
+  setEditBanner();
+  renderFormPhotos();
+  const nameEl = $('fFileName');
+  if (nameEl) nameEl.textContent = '여러 장 고르면 장마다 자동으로 줄여서 저장합니다 (최대 4장)';
+}
+
+function cancelBikeEdit() {
+  if (!SHOP.edit) return;
+  resetBikeForm();
+  toast('수정을 취소했습니다. 새 매물 등록으로 돌아왔습니다.');
+}
+
+async function adminEditBike(id) {
+  const bikes = (SHOP.admin && SHOP.admin.bikes) || SHOP.bikes || [];
+  const bike = bikes.filter(b => String(b.id) === String(id))[0];
+  if (!bike) { toast('매물을 찾지 못했어요. 새로고침해 주세요.', true); return; }
+
+  let photos = [];
+  try {
+    const res = await fetch('api/shop/admin/bikes/' + id + '/photos', { headers: { 'X-Shop-Pin': SHOP.pin } });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) { adminLogout(); throw new Error(data.error || '다시 PIN을 넣어 주세요.'); }
+    if (!res.ok) throw new Error(data.error || '사진을 읽지 못했어요.');
+    photos = Array.isArray(data.photos) ? data.photos : [];
+  } catch (e) {
+    toast(e.message || '사진을 읽지 못했어요.', true);
+    return;
+  }
+
+  resetBikeForm();
+  SHOP.edit = { id: bike.id, model: bike.model || '' };
+
+  $('fModel').value = bike.model || '';
+  $('fYear').value = bike.year == null ? '' : bike.year;
+  $('fCc').value = bike.cc == null ? '' : bike.cc;
+  $('fMileage').value = bike.mileage == null ? '' : bike.mileage;
+  $('fPrice').value = bike.price == null ? '' : bike.price;
+  $('fMemo').value = bike.memo || '';
+
+  SHOP.form.sale_type = bike.sale_type === '신차' ? '신차' : '중고';
+  SHOP.form.brand = bike.brand || '';
+  SHOP.form.doc_status = bike.doc_status || '폐지완료';
+  SHOP.form.status = ['판매중', '예약중', '판매완료'].indexOf(bike.status) >= 0 ? bike.status : '판매중';
+
+  ensureChip('fBrand', SHOP.form.brand, 'pickBrand');
+  ensureChip('fDoc', SHOP.form.doc_status, 'pickDoc');
+  selectChip('fSaleType', SHOP.form.sale_type);
+  selectChip('fBrand', SHOP.form.brand);
+  selectChip('fDoc', SHOP.form.doc_status);
+  selectChip('fStatus', SHOP.form.status);
+
+  SHOP.form.photos = photos.slice(0, 4);
+  setEditBanner();
+  renderFormPhotos();
+  const nameEl = $('fFileName');
+  if (nameEl) {
+    nameEl.textContent = SHOP.form.photos.length
+      ? '기존 사진 ' + SHOP.form.photos.length + '장 — ✕로 빼거나 새로 더할 수 있어요 (최대 4장)'
+      : '기존 사진이 없습니다. 사진을 더할 수 있어요 (최대 4장)';
+  }
+  adminTab('new', true);
+}
+
+async function adminSaveBike() {
+  const errEl = $('fErr'), btn = $('fSave');
+  const fail = msg => { errEl.textContent = msg; };
+  errEl.textContent = '';
+  const model = ($('fModel').value || '').trim();
+  const year = Number($('fYear').value || 0);
+  const cc = Number($('fCc').value || 0);
+  const mileage = $('fMileage').value === '' ? NaN : Number($('fMileage').value);
+  const price = Number($('fPrice').value || 0);
+  const memo = ($('fMemo').value || '').trim();
+  if (!SHOP.form.brand) return fail('브랜드를 골라 주세요.');
+  if (!model) return fail('모델명을 적어 주세요.');
+  if (!(year >= 1980 && year <= 2035)) return fail('연식을 4자리로 적어 주세요 (예: 2023).');
+  if (!(cc >= 1)) return fail('배기량(cc)을 적어 주세요.');
+  if (isNaN(mileage) || mileage < 0) return fail('주행거리(km)를 적어 주세요.');
+  if (!(price >= 1)) return fail('판매가격을 만원 단위로 적어 주세요.');
+
+  const photos = SHOP.form.photos;
+  const photoField = photos.length > 1 ? JSON.stringify(photos) : (photos[0] || '');
+  const editing = SHOP.edit;
+
+  btn.disabled = true;
+  btn.textContent = editing ? '저장 중…' : '올리는 중…';
+  try {
+    const payload = {
+      sale_type: SHOP.form.sale_type,
+      brand: SHOP.form.brand,
+      model: model,
+      year: year, cc: cc, mileage: mileage, price: price,
+      doc_status: SHOP.form.doc_status,
+      status: SHOP.form.status,
+      photo_data: photoField,
+      memo: memo
+    };
+    if (editing) {
+      await adminPost('api/shop/admin/bikes/' + editing.id + '/update', 'POST', payload);
+      toast('✏️ 매물 수정 내용을 저장했습니다. 쇼룸에 바로 반영됩니다.');
+    } else {
+      await adminPost('api/shop/admin/bikes', 'POST', payload);
+      toast('🏍️ 매물을 올렸습니다. 쇼룸에 바로 보입니다.');
+    }
+    resetBikeForm();
+    await adminLoad();
+    await refreshShop();
+    adminTab('manage');
+  } catch (e) {
+    fail(e.message || (editing ? '수정 내용을 저장하지 못했어요.' : '매물을 올리지 못했어요.'));
+  } finally {
+    btn.disabled = false;
+    setEditBanner();
+  }
+}
+
+/* ─────────────────────────── 입장 · CF ─────────────────────────── */
+const gateEl = $('gate');
+const cineEl = $('cine');
+const filmEl = $('cineFilm');
+const videoEl = $('cineVideo');
+const endEl = $('cineEnd');
+const skipEl = $('cineSkip');
+const loadEl = $('cineLoading');
+
+/* 영상 3부(중복 「바이크 명가」 가게 컷 + 화이트 플래시)는 화면에 내보내지 않는다.
+   실측: master4.mp4 는 6.00초까지 2부(매장 앞 정지)이고 6.01초부터 화이트 플래시가 시작된다.
+   → 5.28초에 영상 레이어만 페이드아웃(0.65s)해서 5.93초에 그 아래 깔린 엔딩 대문(간판)이
+     완전히 드러나고(플래시가 뜨기 전), 「Ninety Bike.」 + 저음 「쿵!」 소리는 영상이 끝날 때까지
+     끊기지 않고 그대로 들린다. 끝난 뒤에도 대문은 손님이 「둘러보기」를 누를 때까지 남는다. */
+const FILM_REVEAL_AT = 5.28;
+let filmStarted = false, filmDone = false, filmWatchdog = null, blobTried = false;
+let revealStarted = false, filmRaf = 0;
+
+/* 웹 버전: 영상은 <video src="90bike-intro.mp4"> 로 바로 재생한다 */
+function setVideoSource() { return true; }
+function blobFallback() { return false; }
+
+function enterFilm() {
+  if (!gateEl) { showRoom(); return; }
+  gateEl.classList.add('hide');
+  if (!cineEl) { showRoom(); return; }
+  filmDone = false;
+  filmStarted = false;
+  revealStarted = false;
+  cancelAnimationFrame(filmRaf);
+  clearTimeout(filmWatchdog);
+  if (endEl) endEl.classList.remove('show');
+  if (filmEl) { filmEl.classList.remove('gone'); filmEl.style.opacity = ''; }
+  cineEl.classList.add('on');
+  cineEl.setAttribute('aria-hidden', 'false');
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+  if (!videoEl) { showEnding(); return; }
+  setVideoSource();
+  if (skipEl) skipEl.classList.add('hidden');
+  if (loadEl) loadEl.classList.toggle('on', videoEl.readyState < 2);
+  try { videoEl.currentTime = 0; } catch (e) {}
+  try {
+    const p = videoEl.play();
+    if (p && p.then) {
+      p.then(() => {
+        filmStarted = true;
+        if (loadEl) loadEl.classList.remove('on');
+      }).catch(() => { showEnding(); });
+    } else {
+      filmStarted = true;
+      if (loadEl) loadEl.classList.remove('on');
+    }
+  } catch (e) {
+    showEnding();
+  }
+  // 재생이 시작되지 않는 기기에서도 엔딩 대문으로는 갈 수 있게
+  filmWatchdog = setTimeout(() => {
+    if (!filmStarted && !(videoEl.currentTime > 0.2)) showEnding();
+  }, 4000);
+  watchReveal();
+}
+
+/* 재생 위치를 프레임 단위로 지켜보다가 5.28초에 엔딩 대문을 연다 */
+function watchReveal() {
+  cancelAnimationFrame(filmRaf);
+  const tick = function () {
+    if (revealStarted || filmDone) return;
+    if (videoEl) {
+      let t = 0;
+      try { t = videoEl.currentTime || 0; } catch (e) {}
+      if (t >= FILM_REVEAL_AT) { showEnding(); return; }
+    }
+    filmRaf = requestAnimationFrame(tick);
+  };
+  filmRaf = requestAnimationFrame(tick);
+}
+
+/* 5.28초: 영상 레이어(.cine-film)만 0.65초 동안 걷어 내고 엔딩 대문을 드러낸다.
+   오디오는 손대지 않는다 — 영상이 끝날 때까지 「Ninety Bike.」 + 쿵! 이 계속 들린다. */
+function showEnding() {
+  if (revealStarted || filmDone) return;
+  revealStarted = true;
+  cancelAnimationFrame(filmRaf);
+  clearTimeout(filmWatchdog);
+  if (skipEl) skipEl.classList.add('hidden');
+  if (endEl) endEl.classList.add('show');
+  if (loadEl) loadEl.classList.remove('on');
+  if (filmEl) filmEl.classList.add('gone');
+}
+
+/* 「90바이크 쇼룸 둘러보기 →」 : 엔딩 대문에서 3D 쇼룸으로 들어간다 */
+function enterShopRoom() {
+  filmDone = true;
+  cancelAnimationFrame(filmRaf);
+  clearTimeout(filmWatchdog);
+  if (videoEl) { try { videoEl.pause(); videoEl.currentTime = 0; } catch (e) {} }
+  if (loadEl) loadEl.classList.remove('on');
+  if (skipEl) skipEl.classList.add('hidden');
+  if (endEl) endEl.classList.remove('show');
+  if (filmEl) filmEl.classList.remove('gone');
+  if (cineEl) {
+    cineEl.classList.remove('on');
+    cineEl.setAttribute('aria-hidden', 'true');
+  }
+  document.documentElement.style.overflow = '';
+  document.body.style.overflow = '';
+  showRoom();
+  refreshShop();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+/* SKIP › : 영상(화면·소리)만 건너뛰고 가게 간판 엔딩 대문으로 착지한다.
+   대문의 「90바이크 쇼룸 둘러보기 →」를 눌러야 3D 쇼룸으로 들어간다. */
+function skipFilm() {
+  if (filmDone) return;
+  if (videoEl) { try { videoEl.pause(); } catch (e) {} }
+  showEnding();
+}
+
+function showRoom() {
+  if (!SHOP.bikes.length) applyShopState(null);
+}
+
+if (videoEl) {
+  videoEl.addEventListener('playing', function () {
+    filmStarted = true;
+    if (loadEl) loadEl.classList.remove('on');
+    if (!revealStarted && skipEl) skipEl.classList.remove('hidden');
+  });
+  videoEl.addEventListener('pause', function () {
+    if (skipEl) skipEl.classList.add('hidden');
+  });
+  /* 영상이 끝나도 대문은 그대로 — 손님이 「둘러보기」를 누를 때까지 기다린다 */
+  videoEl.addEventListener('ended', function () {
+    if (!cineEl || !cineEl.classList.contains('on')) return;
+    if (skipEl) skipEl.classList.add('hidden');
+    if (!revealStarted) showEnding();
+  });
+  videoEl.addEventListener('error', function () {
+    if (!blobTried && blobFallback()) { blobTried = true; return; }
+    showEnding();
+  });
+}
+
+/* ─────────────────────────── 시작 ─────────────────────────── */
+(function boot() {
+  const d = window.initialData;
+  if (d && d.shop && Array.isArray(d.shop.bikes)) applyShopState(d.shop);
+  else applyShopState(null);
+  setVideoSource();
+  refreshShop();
+  renderFormPhotos();
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && !cineEl.classList.contains('on')) refreshShop();
+  });
+  // 비밀번호 입력칸에서 엔터로 바로 로그인
+  const pinEl = $('pinInput');
+  if (pinEl) {
+    pinEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); pinSubmit(); }
+    });
+  }
+  // 폰에서 엔터로 댓글 등록
+  const bodyEl = $('cfBody');
+  if (bodyEl) {
+    bodyEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); sendComment(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
