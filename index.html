@@ -1403,7 +1403,7 @@ function readView() { try { return String(sessionStorage.getItem(VIEW_KEY) || ''
    깊이의 단일 진실공급원은 history.state.depth — HIST.mine 은 그 거울이다.
    새로고침·멀티태스킹 복귀로 스택이 어긋나도 첫 화면(CF·로딩)으로 튕기지 않는다. */
 const MENU = { open: false, chip: false, t: null, afterBack: '', busy: false };
-const HIST = { apply: false, mine: 0, collapsing: false };
+const HIST = { apply: false, mine: 0, collapsing: false, pushed: 0 };
 
 function histSuspend(fn) {
   const was = HIST.apply;
@@ -1469,7 +1469,8 @@ function pushView(extra) {
   const d = histDepth() + 1;
   st.depth = d;
   HIST.mine = d;
-  try { history.pushState(st, ''); } catch (e) { HIST.mine = Math.max(0, d - 1); }
+  HIST.pushed += 1;
+  try { history.pushState(st, ''); } catch (e) { HIST.mine = Math.max(0, d - 1); HIST.pushed = Math.max(0, HIST.pushed - 1); }
 }
 
 /* 히스토리를 늘리지 않고 지금 칸만 바꾼다 (취소 · 저장 후 이동 · 메뉴에서 고른 목적지) */
@@ -1542,16 +1543,19 @@ window.addEventListener('popstate', function (e) {
   if (!st || !st.s90 || st.v === 'gate') {
     HIST.collapsing = false;
     HIST.mine = 0;
+    HIST.pushed = 0;
     try { history.replaceState({ s90: 1, v: 'shop', depth: 0, y: 0 }, ''); } catch (err) {}
     applyHistoryState({ s90: 1, v: 'shop', depth: 0 });
     window.scrollTo({ top: 0, behavior: 'auto' });
     return;
   }
   HIST.mine = Math.max(0, Number(st.depth) || 0);
+  HIST.pushed = Math.min(HIST.pushed, HIST.mine);
   if (HIST.collapsing) {
     /* CI 로 루트까지 접는 중 — 착지한 칸을 루트(depth 0)로 다시 써 두고 회전판을 그린다 */
     HIST.collapsing = false;
     HIST.mine = 0;
+    HIST.pushed = 0;
     try { history.replaceState({ s90: 1, v: 'shop', depth: 0, y: 0 }, ''); } catch (err) {}
     applyHistoryState({ s90: 1, v: 'shop', depth: 0 });
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -2572,7 +2576,8 @@ function openAdmin(silent) {
 
 /* 관리자 닫기 — 탭·수정까지 거슬러 가지 않고 쇼룸으로 한 번에 나간다 */
 function closeAdminToShop() {
-  const n = Math.max(0, HIST.mine - (typeof HIST.adminRoot === 'number' ? HIST.adminRoot : HIST.mine - 1));
+  const root = typeof HIST.adminRoot === 'number' ? HIST.adminRoot : HIST.mine - 1;
+  const n = Math.min(Math.max(0, HIST.mine - root), HIST.pushed);
   histSuspend(function () { closeAdmin(); });
   if (n > 0) {
     try { history.go(-n); return; } catch (e) {}
@@ -3339,9 +3344,11 @@ function hideIntroLayers() {
 
 /* 3D 회전판을 히스토리의 루트(depth 0)로 — 그 상태의 뒤로가기는 첫 화면·CF로 가지 않는다 */
 function rootShop() {
-  const d = histDepth();
   showRoom();
   window.scrollTo({ top: 0, behavior: 'auto' });
+  if (HIST.collapsing) return;              /* 이미 접는 중 — go() 를 두 번 쏘면 문서 밖으로 나간다 */
+  /* 이 문서에서 쌓은 칸(HIST.pushed)까지만 되짚는다 — 새로고침 뒤 낡은 depth 로 첫 화면까지 가지 않게 */
+  const d = Math.min(histDepth(), HIST.pushed);
   if (d > 0) {
     HIST.collapsing = true;
     try {
@@ -3350,6 +3357,7 @@ function rootShop() {
         if (!HIST.collapsing) return;
         HIST.collapsing = false;
         HIST.mine = 0;
+        HIST.pushed = 0;
         try { history.replaceState({ s90: 1, v: 'shop', depth: 0, y: 0 }, ''); } catch (e) {}
         showRoom();
         window.scrollTo({ top: 0, behavior: 'auto' });
@@ -3358,11 +3366,15 @@ function rootShop() {
     } catch (e) { HIST.collapsing = false; }
   }
   HIST.mine = 0;
+  HIST.pushed = 0;
   replaceView({ v: 'shop' });
 }
 
 /* 좌측 상단 90 로고 → 3D 원형 회전판 쇼룸으로 복귀 (상세·수리·관리자·드로어 어디서든) */
 function goShowroom() {
+  const now = Date.now();
+  if (goShowroom._t && now - goShowroom._t < 250) return;   /* 인라인 onclick + 위임 리스너 중복 방지 */
+  goShowroom._t = now;
   histSuspend(function () {
     closeMenu(true);
     closeRepair(true);
