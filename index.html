@@ -1403,7 +1403,7 @@ function readView() { try { return String(sessionStorage.getItem(VIEW_KEY) || ''
    깊이의 단일 진실공급원은 history.state.depth — HIST.mine 은 그 거울이다.
    새로고침·멀티태스킹 복귀로 스택이 어긋나도 첫 화면(CF·로딩)으로 튕기지 않는다. */
 const MENU = { open: false, chip: false, t: null, afterBack: '', busy: false };
-const HIST = { apply: false, mine: 0, collapsing: false, pushed: 0 };
+const HIST = { apply: false, mine: 0, collapsing: false, pushed: 0, guard: false };
 
 function histSuspend(fn) {
   const was = HIST.apply;
@@ -1551,6 +1551,7 @@ window.addEventListener('popstate', function (e) {
   }
   HIST.mine = Math.max(0, Number(st.depth) || 0);
   HIST.pushed = Math.min(HIST.pushed, HIST.mine);
+  HIST.guard = !!st.guard;
   if (HIST.collapsing) {
     /* CI 로 루트까지 접는 중 — 착지한 칸을 루트(depth 0)로 다시 써 두고 회전판을 그린다 */
     HIST.collapsing = false;
@@ -1559,6 +1560,7 @@ window.addEventListener('popstate', function (e) {
     try { history.replaceState({ s90: 1, v: 'shop', depth: 0, y: 0 }, ''); } catch (err) {}
     applyHistoryState({ s90: 1, v: 'shop', depth: 0 });
     window.scrollTo({ top: 0, behavior: 'auto' });
+    armGuard();
     return;
   }
   applyHistoryState(st);
@@ -3342,6 +3344,18 @@ function hideIntroLayers() {
   document.body.style.overflow = '';
 }
 
+/* 안전판 칸: 쇼룸 루트 위에 우리 칸을 하나 더 둔다 —
+   쇼룸에서 뒤로가기를 눌러도 첫 화면(CF·로딩)·이전 문서로 곧장 나가지 않고,
+   한 번은 쇼룸에 머문다. 두 번째 눌림에는 사이트를 벗어난다(뒤로가기를 막지는 않는다). */
+function armGuard() {
+  try {
+    const st = history.state;
+    if (st && st.guard) { HIST.guard = true; return; }
+    history.pushState({ s90: 1, v: 'shop', depth: 0, guard: 1, y: 0 }, '');
+    HIST.guard = true;
+  } catch (e) {}
+}
+
 /* 3D 회전판을 히스토리의 루트(depth 0)로 — 그 상태의 뒤로가기는 첫 화면·CF로 가지 않는다 */
 function rootShop() {
   showRoom();
@@ -3361,6 +3375,7 @@ function rootShop() {
         try { history.replaceState({ s90: 1, v: 'shop', depth: 0, y: 0 }, ''); } catch (e) {}
         showRoom();
         window.scrollTo({ top: 0, behavior: 'auto' });
+        armGuard();
       }, 320);
       return;
     } catch (e) { HIST.collapsing = false; }
@@ -3368,6 +3383,7 @@ function rootShop() {
   HIST.mine = 0;
   HIST.pushed = 0;
   replaceView({ v: 'shop' });
+  armGuard();
 }
 
 /* 좌측 상단 90 로고 → 3D 원형 회전판 쇼룸으로 복귀 (상세·수리·관리자·드로어 어디서든) */
@@ -3449,6 +3465,7 @@ if (videoEl) {
   try {
     history.replaceState({ s90: 1, v: (view && view !== 'gate') ? 'shop' : 'gate', depth: 0, y: 0 }, '');
   } catch (e) {}
+  if (view && view !== 'gate') armGuard();   /* 보던 화면으로 복귀 — 뒤로가기 안전판 */
   const d = window.initialData;
   if (d && d.shop && Array.isArray(d.shop.bikes)) applyShopState(d.shop);
   else applyShopState(null);
