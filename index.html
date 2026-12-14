@@ -6,6 +6,15 @@
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#FFFFFF" />
 <title>90바이크 쇼룸 | 90 BIKE MOTORS · 양산 평산동</title>
+<script>
+/* 멀티태스킹 복귀: 보던 화면이 있으면 첫 게이트를 그리지 않는다(깜박임 방지) */
+(function () {
+  try {
+    var v = sessionStorage.getItem('shop_view');
+    if (v && v !== 'gate') document.documentElement.setAttribute('data-resume', '1');
+  } catch (e) {}
+})();
+</script>
 <meta name="description" content="90바이크 모터스(양산 평산동) 24시 온라인 쇼룸 · 수리·경정비·매입/판매·보험처리·출장수리 · 010-7907-7707" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="90바이크 쇼룸 · 90 BIKE MOTORS" />
@@ -36,6 +45,9 @@
     --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
     --disp: 'Barlow Condensed', 'Pretendard', sans-serif;
     --mono: 'JetBrains Mono', 'Pretendard', ui-monospace, monospace;
+    --hdh: 54px;                                  /* 상단 고정 헤더 높이(스크립트가 실측해 갱신) */
+    --cardw: min(91vw, 396px);                    /* 3D 카드 가로 폭 — 폰 화면을 꽉 채운다 */
+    --cardh: calc(var(--cardw) * 0.70);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
@@ -49,7 +61,8 @@
   }
   button { font-family: inherit; cursor: pointer; }
   a { color: inherit; }
-  .wrap { max-width: 560px; margin: 0 auto; background: var(--bg); min-height: 100vh; overflow: hidden; }
+  /* overflow:hidden 은 position:sticky 를 무력화한다 → 가로 넘침만 잘라 낸다(clip) */
+  .wrap { max-width: 560px; margin: 0 auto; background: var(--bg); min-height: 100vh; overflow-x: clip; }
 
   /* ══════════════════════ 1. 입장 게이트 (다크 스튜디오) ══════════════════════ */
   .gate {
@@ -62,36 +75,37 @@
     overflow: hidden;
   }
   .gate.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  html[data-resume="1"] .gate { opacity: 0; visibility: hidden; pointer-events: none; }
   .gate::after {
     content: ""; position: absolute; left: 50%; top: 38%;
     width: 520px; height: 520px; margin: -260px 0 0 -260px;
     background: radial-gradient(circle, rgba(255,255,255,.09), rgba(255,255,255,0) 62%);
     pointer-events: none;
   }
-  .gate-in { position: relative; z-index: 2; padding: 0 30px; text-align: center; width: 100%; max-width: 360px; }
+  .gate-in { position: relative; z-index: 2; padding: 0 26px; text-align: center; width: 100%; max-width: 410px; }
   .gate-eyebrow {
-    font-family: var(--disp); font-size: 10.5px; font-weight: 700;
-    letter-spacing: .28em; color: rgba(255,255,255,.42); text-transform: uppercase;
+    font-family: var(--disp); font-size: 11.5px; font-weight: 700;
+    letter-spacing: .3em; color: rgba(255,255,255,.46); text-transform: uppercase;
   }
-  .gate-mark { width: 68px; height: 68px; margin: 24px auto 16px; color: #fff; }
+  .gate-mark { width: 88px; height: 88px; margin: 28px auto 20px; color: #fff; }
   .gate-mark svg { width: 100%; height: 100%; display: block; }
   .ci-mark svg { display: block; width: 100%; height: 100%; }
   .gate-word {
     margin: 0; font-family: var(--disp); font-weight: 800;
-    font-size: 31px; line-height: 1; letter-spacing: .07em; color: #fff; white-space: nowrap;
+    font-size: clamp(35px, 9.6vw, 46px); line-height: 1; letter-spacing: .07em; color: #fff; white-space: nowrap;
   }
-  .gate-sub { margin: 10px 0 0; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; color: rgba(255,255,255,.5); }
+  .gate-sub { margin: 13px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; color: rgba(255,255,255,.56); }
   .gate-enter {
-    width: 100%; margin: 32px 0 0; padding: 15px 18px;
-    border: 0; border-radius: 13px;
+    width: 100%; margin: 38px 0 0; padding: 18px 18px;
+    border: 0; border-radius: 15px;
     background: #fff; color: #0C0D0F;
-    font-size: 15px; font-weight: 800; letter-spacing: 0;
+    font-size: 16.5px; font-weight: 800; letter-spacing: 0;
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    box-shadow: 0 16px 34px -16px rgba(0,0,0,.9);
+    box-shadow: 0 18px 38px -16px rgba(0,0,0,.9);
   }
   .gate-enter:active { transform: translateY(1px); }
-  .gate-enter .tri { font-size: 10px; transform: translateY(-0.5px); }
-  .gate-note { margin: 12px 0 0; font-size: 10.5px; font-weight: 500; color: rgba(255,255,255,.34); letter-spacing: 0; }
+  .gate-enter .tri { font-size: 11px; transform: translateY(-0.5px); }
+  .gate-note { margin: 14px 0 0; font-size: 11.5px; font-weight: 500; color: rgba(255,255,255,.38); letter-spacing: 0; }
 
   /* ══════════════════════ 2. CF 인트로 ══════════════════════ */
   .cine {
@@ -106,7 +120,8 @@
   }
   /* 5.28초 — 영상 레이어만 0.65초 동안 걷어 내고, 바로 아래 깔린 엔딩 대문을 드러낸다 */
   .cine-film.gone { opacity: 0; pointer-events: none; }
-  .cine-video { display: block; width: 100%; height: 100%; object-fit: cover; background: #060708; }
+  .cine-video { display: block; width: 100%; height: 100%; object-fit: cover; background: #060708; opacity: 0; transition: opacity .3s ease; }
+  .cine-video.on { opacity: 1; }
   @media (min-aspect-ratio: 3/4) { .cine-video { object-fit: contain; } }
   .cine-skip {
     position: absolute; z-index: 5; top: calc(13px + env(safe-area-inset-top)); right: 14px;
@@ -185,51 +200,59 @@
 
   .hd {
     position: sticky; top: 0; z-index: 40;
-    background: rgba(255,255,255,.84);
-    -webkit-backdrop-filter: saturate(1.6) blur(14px);
-    backdrop-filter: saturate(1.6) blur(14px);
+    background: rgba(255,255,255,.94);
+    -webkit-backdrop-filter: saturate(1.6) blur(16px);
+    backdrop-filter: saturate(1.6) blur(16px);
     border-bottom: 1px solid var(--line);
   }
-  .hd-row { display: flex; align-items: center; gap: 9px; padding: calc(9px + env(safe-area-inset-top)) 15px 9px; }
+  .hd-row { display: flex; align-items: center; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 14px 10px; }
   .hd-logo {
-    width: 34px; height: 34px; flex: 0 0 auto; border-radius: 10px;
+    width: 38px; height: 38px; flex: 0 0 auto; border-radius: 11px; border: 0;
     background: var(--ink); color: #fff; display: grid; place-items: center;
-    padding: 4px;
+    padding: 4px; cursor: pointer;
   }
+  .hd-logo:active { transform: scale(.96); }
   .hd-logo svg { width: 100%; height: 100%; display: block; }
   .hd-id { min-width: 0; flex: 1 1 auto; }
   .hd-name {
-    font-family: var(--disp); font-size: 17px; font-weight: 800; letter-spacing: .055em;
+    font-family: var(--disp); font-size: 18px; font-weight: 800; letter-spacing: .055em;
     line-height: 1.1; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .hd-sub { margin-top: 2px; font-size: 10px; font-weight: 600; color: var(--sub); letter-spacing: 0; white-space: nowrap; }
-  .hd-call {
-    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
-    padding: 8px 10px; border-radius: 999px;
-    background: var(--ink); color: #fff; text-decoration: none;
-    font-size: 10.5px; font-weight: 700; letter-spacing: 0; white-space: nowrap;
+  .hd-sub { margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--sub); letter-spacing: 0; white-space: nowrap; }
+  .hd-ic {
+    flex: 0 0 auto; width: 38px; height: 38px; padding: 0;
+    display: inline-grid; place-items: center;
+    border-radius: 11px; background: #fff; border: 1px solid var(--line);
+    font-size: 16px; line-height: 1; color: var(--ink);
   }
-  .hd-call b { font-family: var(--mono); font-weight: 700; font-size: 10.5px; letter-spacing: -.02em; }
+  .hd-ic:active { background: var(--bg2); }
+  .hd-rp {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
+    padding: 10px 11px; border: 0; border-radius: 999px;
+    background: var(--ink); color: #fff;
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0; white-space: nowrap;
+  }
+  .hd-rp:active { transform: translateY(1px); }
   .hd-notice {
-    padding: 6px 15px; border-top: 1px solid var(--hair);
+    padding: 7px 15px; border-top: 1px solid var(--hair);
     background: var(--bg3); text-align: center;
-    font-size: 10px; font-weight: 500; color: var(--sub); letter-spacing: 0;
+    font-size: 10.5px; font-weight: 500; color: var(--sub); letter-spacing: 0;
   }
   .hd-filters {
     display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
-    padding: 9px 15px 11px;
+    padding: 9px 14px 11px;
   }
   .hd-filters::-webkit-scrollbar { display: none; }
   .chip {
     flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
-    padding: 6px 11px; border-radius: 999px;
+    padding: 7px 12px; border-radius: 999px;
     background: #fff; border: 1px solid var(--line);
-    color: var(--mid); font-size: 11.5px; font-weight: 700; letter-spacing: 0;
+    color: var(--mid); font-size: 12px; font-weight: 700; letter-spacing: 0;
   }
   .chip .n { font-family: var(--mono); font-size: 10px; font-weight: 600; color: var(--dim); }
   .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
   .chip.on .n { color: rgba(255,255,255,.6); }
-  body.in-detail .hd-notice, body.in-detail .hd-filters { display: none; }
+  body.in-detail .hd-notice, body.in-detail .hd-filters, body.in-detail .live { display: none; }
 
   .main { padding: 0 0 8px; }
   .live {
@@ -242,49 +265,51 @@
   /* ── 3D 회전판 ── */
   .tt { padding: 0; }
   .tt-stage {
-    position: relative; height: 322px; margin-top: 2px;
-    perspective: 980px; perspective-origin: 50% 40%;
+    position: relative; height: calc(var(--cardh) + 112px); margin-top: 2px;
+    perspective: 1150px; perspective-origin: 50% 44%;
     overflow: hidden; touch-action: pan-y;
     background: linear-gradient(180deg, #FFFFFF 0%, #FCFDFD 46%, #F3F5F7 100%);
     border-bottom: 1px solid var(--hair);
   }
   .tt-stage::after {
-    content: ""; position: absolute; left: 50%; bottom: 30px;
-    width: 330px; height: 58px; margin-left: -165px; border-radius: 50%;
-    background: radial-gradient(ellipse at center, rgba(17,19,21,.10) 0%, rgba(17,19,21,.04) 48%, rgba(17,19,21,0) 72%);
+    content: ""; position: absolute; left: 50%; bottom: 42px;
+    width: calc(var(--cardw) * 1.04); height: 66px; margin-left: calc(var(--cardw) * -0.52);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(17,19,21,.12) 0%, rgba(17,19,21,.05) 48%, rgba(17,19,21,0) 72%);
     pointer-events: none;
   }
   .tt-disc {
-    position: absolute; left: 50%; bottom: 54px;
-    width: 220px; height: 40px; margin-left: -110px;
+    position: absolute; left: 50%; bottom: 64px;
+    width: calc(var(--cardw) * 0.9); height: 44px; margin-left: calc(var(--cardw) * -0.45);
     border-radius: 50%;
     background: linear-gradient(180deg, rgba(255,255,255,.7), rgba(238,241,244,.25));
     pointer-events: none;
   }
-  .tt-ring { position: absolute; left: 50%; top: 42%; width: 0; height: 0; transform-style: preserve-3d; }
-  .tt-fade { position: absolute; top: 0; bottom: 0; width: 46px; z-index: 200; pointer-events: none; }
-  .tt-fade.l { left: 0; background: linear-gradient(90deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.8) 42%, rgba(255,255,255,0) 100%); }
-  .tt-fade.r { right: 0; background: linear-gradient(270deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.8) 42%, rgba(255,255,255,0) 100%); }
+  .tt-ring { position: absolute; left: 50%; top: 47%; width: 0; height: 0; transform-style: preserve-3d; }
+  .tt-fade { position: absolute; top: 0; bottom: 0; width: 54px; z-index: 200; pointer-events: none; }
+  .tt-fade.l { left: 0; background: linear-gradient(90deg, #FFFFFF 0%, rgba(255,255,255,.92) 34%, rgba(255,255,255,.55) 66%, rgba(255,255,255,0) 100%); }
+  .tt-fade.r { right: 0; background: linear-gradient(270deg, #FFFFFF 0%, rgba(255,255,255,.92) 34%, rgba(255,255,255,.55) 66%, rgba(255,255,255,0) 100%); }
   .tt-card {
-    position: absolute; width: 248px; height: 176px; margin: -88px 0 0 -124px;
-    padding: 6px; border-radius: 15px;
+    position: absolute; width: var(--cardw); height: var(--cardh);
+    margin: calc(var(--cardh) / -2) 0 0 calc(var(--cardw) / -2);
+    padding: 7px; border-radius: 18px;
     background: #fff; border: 1px solid #E7EAEE;
-    box-shadow: 0 16px 30px -22px rgba(17,19,21,.5), 0 1px 2px rgba(17,19,21,.04);
+    box-shadow: 0 18px 34px -24px rgba(17,19,21,.5), 0 1px 2px rgba(17,19,21,.04);
     opacity: .38; cursor: pointer; will-change: transform, opacity;
     transition: transform .46s cubic-bezier(.2,.85,.25,1), opacity .4s ease, box-shadow .35s ease, border-color .35s ease;
   }
-  .tt-card img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; }
+  .tt-card img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; }
   .tt-card:not(.front) .tt-badges, .tt-card:not(.front) .tt-plate { opacity: 0; }
   .tt-badges, .tt-plate { transition: opacity .3s ease; }
   .tt-card.front {
     opacity: 1; border-color: #DCE0E5;
-    box-shadow: 0 26px 48px -24px rgba(17,19,21,.6), 0 2px 6px rgba(17,19,21,.06);
+    box-shadow: 0 30px 54px -26px rgba(17,19,21,.6), 0 2px 6px rgba(17,19,21,.06);
   }
-  .tt-badges { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .tt-badges { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; flex-wrap: wrap; gap: 4px; }
   .badge {
     display: inline-flex; align-items: center; gap: 3px;
-    padding: 3px 6px; border-radius: 6px;
-    font-size: 9px; font-weight: 800; letter-spacing: 0; white-space: nowrap;
+    padding: 4px 7px; border-radius: 6px;
+    font-size: 9.5px; font-weight: 800; letter-spacing: 0; white-space: nowrap;
   }
   .badge.st0 { background: var(--green); color: #fff; }
   .badge.st1 { background: rgba(255,255,255,.95); color: var(--amber); border: 1px solid var(--amber-line); }
@@ -292,48 +317,65 @@
   .badge.sale { background: rgba(255,255,255,.92); color: var(--mid); border: 1px solid var(--line); }
   .badge.owner { background: rgba(255,255,255,.94); color: var(--ink); border: 1px solid #DDE1E6; }
   .badge.sample { background: rgba(255,255,255,.92); color: var(--dim); border: 1px dashed var(--line); }
+  /* 카드 하단 규격 — 제조사: / 모델명: / 판매가: */
   .tt-plate {
-    position: absolute; left: 6px; right: 6px; bottom: 6px;
-    padding: 16px 10px 8px; border-radius: 0 0 10px 10px;
-    background: linear-gradient(0deg, rgba(255,255,255,.97) 32%, rgba(255,255,255,0));
-    display: flex; align-items: flex-end; gap: 6px;
+    position: absolute; left: 7px; right: 7px; bottom: 7px;
+    padding: 28px 12px 10px; border-radius: 0 0 12px 12px;
+    background: linear-gradient(0deg, rgba(255,255,255,.985) 52%, rgba(255,255,255,.9) 76%, rgba(255,255,255,0));
+    display: block;
   }
-  .tt-plate .nm { font-size: 12px; font-weight: 800; color: var(--ink); line-height: 1.2; letter-spacing: 0; }
-  .tt-plate .pr {
-    margin-left: auto; font-family: var(--disp); font-size: 16px; font-weight: 800;
-    color: var(--ink); letter-spacing: 0; white-space: nowrap;
+  .tt-specs { display: grid; gap: 1px; }
+  .tt-spec { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+  .tt-spec span { flex: 0 0 auto; min-width: 38px; font-size: 9.5px; font-weight: 800; letter-spacing: 0; color: var(--dim); }
+  .tt-spec b {
+    min-width: 0; flex: 1 1 auto; font-size: 12.5px; font-weight: 800; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.01em;
   }
-  .tt-nav { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 6px 0 0; }
+  .tt-spec.price { margin-top: 1px; padding-top: 4px; border-top: 1px solid var(--hair); }
+  .tt-spec.price b { font-family: var(--disp); font-size: 18px; letter-spacing: 0; }
+  .tt-nav { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 4px 0 0; }
   .tt-arrow {
-    width: 42px; height: 38px; border-radius: 11px;
+    width: 48px; height: 42px; border-radius: 12px;
     background: #fff; border: 1px solid var(--line); color: var(--ink);
-    font-size: 18px; font-weight: 700; line-height: 1;
+    font-size: 20px; font-weight: 700; line-height: 1;
   }
   .tt-arrow:active { background: var(--bg2); }
-  .tt-count { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--dim); min-width: 56px; text-align: center; letter-spacing: 0; }
+  .tt-count { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--dim); min-width: 60px; text-align: center; letter-spacing: 0; }
   .tt-count b { color: var(--ink); font-weight: 700; }
   .tt-open {
-    display: block; width: calc(100% - 30px); margin: 12px 15px 0; padding: 13px 16px;
-    border: 0; border-radius: 12px; background: var(--ink); color: #fff;
-    font-size: 14px; font-weight: 800; letter-spacing: 0; text-align: center;
+    display: block; width: calc(100% - 24px); margin: 12px 12px 0; padding: 16px 16px;
+    border: 0; border-radius: 14px; background: var(--ink); color: #fff;
+    font-size: 15px; font-weight: 800; letter-spacing: 0; text-align: center;
   }
   .tt-open:active { transform: translateY(1px); }
-  .tt-open small { display: block; margin-top: 3px; font-size: 10px; font-weight: 500; color: rgba(255,255,255,.62); letter-spacing: 0; }
-  .tt-guide { margin: 10px 15px 0; text-align: center; font-size: 10px; font-weight: 500; color: var(--dim); line-height: 1.5; letter-spacing: 0; }
+  .tt-open small { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 500; color: rgba(255,255,255,.66); letter-spacing: 0; }
+  .tt-guide { margin: 10px 14px 0; text-align: center; font-size: 10.5px; font-weight: 500; color: var(--dim); line-height: 1.5; letter-spacing: 0; }
   .tt-off { display: none !important; }
 
   /* ── 상세 ── */
   .dt { display: none; padding: 0 0 6px; }
   .dt.on { display: block; }
-  .dt-bar { display: flex; align-items: center; gap: 8px; padding: 11px 15px 9px; }
-  .dt-back {
-    padding: 7px 11px; border-radius: 9px;
-    background: #fff; border: 1px solid var(--line); color: var(--ink);
-    font-size: 11.5px; font-weight: 700; letter-spacing: 0;
+  /* 상세: 최상단 헤더 바로 아래에 「← 뒤로」 바가 따라붙어 고정 — 스펙·댓글 내려가도 길을 잃지 않는다 */
+  .dt-bar {
+    position: sticky; top: var(--hdh, 54px); z-index: 30;
+    display: flex; align-items: center; gap: 8px; padding: 9px 14px;
+    background: rgba(255,255,255,.975);
+    -webkit-backdrop-filter: saturate(1.5) blur(16px);
+    backdrop-filter: saturate(1.5) blur(14px);
+    border-bottom: 1px solid var(--hair);
   }
-  .dt-crumb { margin-left: auto; font-size: 10px; font-weight: 600; color: var(--dim); letter-spacing: 0; }
+  .dt-back {
+    padding: 9px 14px; border-radius: 10px;
+    background: #fff; border: 1px solid var(--line); color: var(--ink);
+    font-size: 12.5px; font-weight: 700; letter-spacing: 0;
+  }
+  .dt-back:active { background: var(--bg2); }
+  .dt-crumb {
+    margin-left: auto; max-width: 56%; font-size: 10.5px; font-weight: 600; color: var(--dim); letter-spacing: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
   .dt-gal {
-    position: relative; margin: 0 15px; border-radius: var(--r); overflow: hidden;
+    position: relative; margin: 12px 12px 0; border-radius: 16px; overflow: hidden;
     background: var(--bg2); border: 1px solid var(--line);
   }
   .dt-track {
@@ -341,7 +383,7 @@
     overscroll-behavior-x: contain;
   }
   .dt-track::-webkit-scrollbar { display: none; }
-  .dt-track img { flex: 0 0 100%; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; scroll-snap-align: start; display: block; }
+  .dt-track img { flex: 0 0 100%; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; scroll-snap-align: start; display: block; }
   .dt-arrow {
     position: absolute; top: 50%; transform: translateY(-50%);
     width: 32px; height: 32px; border-radius: 50%;
@@ -355,38 +397,48 @@
   .dt-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.62); box-shadow: 0 0 0 1px rgba(17,19,21,.06); transition: all .2s; }
   .dt-dot.on { width: 14px; border-radius: 3px; background: var(--ink); }
   .dt-badges { position: absolute; top: 9px; left: 9px; display: flex; gap: 4px; }
-  .dt-body { padding: 13px 15px 0; }
-  .dt-brand { font-family: var(--disp); font-size: 10.5px; font-weight: 700; letter-spacing: .18em; color: var(--dim); text-transform: uppercase; }
-  .dt-line { display: flex; align-items: flex-end; gap: 8px; margin-top: 3px; }
-  .dt-model { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.16; color: var(--ink); letter-spacing: -.02em; }
-  .dt-price { margin-left: auto; font-family: var(--disp); font-size: 20px; font-weight: 800; color: var(--ink); white-space: nowrap; letter-spacing: 0; }
-  .dt-owner { margin-top: 8px; }
+  .dt-body { padding: 14px 14px 0; }
+  /* 제조사 / 모델명 / 판매가 — 정식 매물 규격서 느낌 */
+  .dt-info { border: 1px solid var(--line); border-radius: 13px; background: #fff; overflow: hidden; }
+  .dt-info-row { display: flex; align-items: baseline; gap: 10px; padding: 11px 13px; }
+  .dt-info-row + .dt-info-row { border-top: 1px solid var(--hair); }
+  .dt-info-row span { flex: 0 0 52px; font-size: 10.5px; font-weight: 800; color: var(--dim); letter-spacing: 0; }
+  .dt-info-row b {
+    min-width: 0; flex: 1 1 auto; font-size: 14px; font-weight: 800; color: var(--ink);
+    letter-spacing: -.01em; word-break: keep-all;
+  }
+  .dt-info-row.price { background: var(--bg3); }
+  .dt-info-row.price b { font-family: var(--disp); font-size: 22px; letter-spacing: 0; }
+  .dt-owner { margin-top: 10px; }
   .dt-owner .tag {
     display: inline-flex; align-items: center; gap: 4px;
-    padding: 4px 8px; border-radius: 6px;
+    padding: 5px 9px; border-radius: 6px;
     background: #fff; border: 1px solid #DDE1E6; color: var(--ink);
-    font-size: 10px; font-weight: 700; letter-spacing: 0;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0;
   }
-  .dt-spec { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .dt-spec div { background: var(--bg2); border-radius: 10px; padding: 9px 11px; }
-  .dt-spec span { display: block; font-size: 9px; font-weight: 700; letter-spacing: .08em; color: var(--dim); text-transform: uppercase; }
-  .dt-spec b { display: block; margin-top: 3px; font-size: 13px; font-weight: 700; color: var(--ink); font-family: var(--mono); letter-spacing: -.02em; }
+  .dt-spec { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .dt-spec div { background: var(--bg2); border-radius: 11px; padding: 11px 12px; }
+  .dt-spec span { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: .08em; color: var(--dim); text-transform: uppercase; }
+  .dt-spec b { display: block; margin-top: 3px; font-size: 14px; font-weight: 700; color: var(--ink); font-family: var(--mono); letter-spacing: -.02em; }
   .dt-memo {
-    margin-top: 8px; padding: 11px 12px; border-radius: 10px;
+    margin-top: 10px; padding: 12px 13px; border-radius: 11px;
     background: var(--bg3); border: 1px solid var(--hair);
-    font-size: 12px; line-height: 1.65; color: var(--mid); letter-spacing: 0;
+    font-size: 12.5px; line-height: 1.65; color: var(--mid); letter-spacing: 0;
     word-break: keep-all;
   }
+  /* 최종 상담 — 댓글 맨 아래 */
+  .dt-phone { margin: 20px 0 2px; padding: 15px 13px 16px; border-radius: 14px; background: var(--bg3); border: 1px solid var(--line); }
+  .dt-phone-lb { margin-bottom: 9px; font-size: 10px; font-weight: 800; letter-spacing: .16em; color: var(--dim); }
   .dt-ask {
-    display: block; width: 100%; margin-top: 10px; padding: 14px 13px;
-    border: 0; border-radius: 12px; background: var(--ink); color: #fff;
-    font-size: 14px; font-weight: 800; letter-spacing: 0;
+    display: block; width: 100%; margin: 0; padding: 16px 13px;
+    border: 0; border-radius: 13px; background: var(--ink); color: #fff;
+    font-size: 15.5px; font-weight: 800; letter-spacing: 0;
     text-decoration: none; text-align: center;
   }
   .dt-ask b { font-family: var(--mono); font-weight: 700; letter-spacing: -.02em; }
   .dt-ask:active { transform: translateY(1px); }
   .dt-ask-sub {
-    margin-top: 8px; text-align: center;
+    margin-top: 9px; text-align: center;
     font-size: 10.5px; font-weight: 600; color: var(--dim); letter-spacing: 0;
   }
   .dt-ask-sub b { color: var(--mid); font-weight: 800; }
@@ -470,11 +522,112 @@
   }
   .cf-send:disabled { opacity: .45; }
   .cf-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-top: 8px; }
-  .cf-secret { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
-  .cf-secret input { width: 13px; height: 13px; margin: 0; accent-color: #111315; }
-  .cf-secret span { font-size: 11px; font-weight: 700; color: var(--mid); letter-spacing: 0; }
+  .cf-secret { display: inline-flex; align-items: flex-start; gap: 5px; cursor: pointer; max-width: 100%; }
+  .cf-secret input { width: 13px; height: 13px; margin: 1px 0 0; accent-color: #111315; flex: 0 0 auto; }
+  .cf-secret span { min-width: 0; font-size: 11px; font-weight: 700; color: var(--mid); letter-spacing: 0; line-height: 1.45; }
   .cf-secret em { font-style: normal; font-weight: 500; color: var(--dim); font-size: 10px; }
   .cf-warn { margin-left: auto; font-size: 10px; font-weight: 700; color: #B4291F; letter-spacing: 0; }
+
+  /* ══════════════════════ 🔧 수리·견적 전용 화면 ══════════════════════ */
+  .rp { position: fixed; inset: 0; z-index: 870; display: none; flex-direction: column; background: var(--bg); }
+  .rp.open { display: flex; }
+  .rp-hd {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 10px;
+    padding: calc(11px + env(safe-area-inset-top)) 14px 11px;
+    border-bottom: 1px solid var(--line); background: #fff;
+  }
+  .rp-back {
+    flex: 0 0 auto; padding: 9px 13px; border-radius: 10px;
+    background: #fff; border: 1px solid var(--line); color: var(--ink);
+    font-size: 12.5px; font-weight: 700; letter-spacing: 0;
+  }
+  .rp-tt { min-width: 0; flex: 1 1 auto; font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: 0; line-height: 1.15; }
+  .rp-tt small { display: block; margin-top: 3px; font-size: 10px; font-weight: 600; color: var(--dim); letter-spacing: 0; }
+  .rp-body {
+    flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    padding: 14px 14px calc(30px + env(safe-area-inset-bottom));
+  }
+  .rp-card { border: 1px solid var(--line); border-radius: 13px; background: #fff; padding: 13px; }
+  .rp-card + .rp-card { margin-top: 10px; }
+  .rp-lb { display: block; margin-bottom: 8px; font-size: 11px; font-weight: 800; color: var(--sub); letter-spacing: 0; }
+  .rp-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .rp-chip {
+    padding: 13px 8px; border-radius: 11px; background: #fff; border: 1px solid var(--line);
+    color: var(--mid); font-size: 12.5px; font-weight: 700; letter-spacing: 0; text-align: center;
+  }
+  .rp-chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .rp-area {
+    width: 100%; min-height: 104px; padding: 12px; border: 1px solid var(--line); border-radius: 11px;
+    background: #fff; color: var(--ink); font-family: inherit; font-size: 13px; line-height: 1.55;
+    letter-spacing: 0; resize: vertical;
+  }
+  .rp-area::placeholder { color: #AEB4BC; font-weight: 500; }
+  .rp-area:focus { outline: none; border-color: var(--ink); }
+  .rp-photos { display: flex; gap: 7px; }
+  .rp-thumb {
+    position: relative; flex: 1 1 0; aspect-ratio: 1 / 1; border-radius: 11px; overflow: hidden;
+    background: var(--bg2); border: 1px solid var(--line); display: grid; place-items: center;
+    font-size: 9.5px; font-weight: 700; color: var(--dim); text-align: center; line-height: 1.3;
+  }
+  .rp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rp-thumb .rmv {
+    position: absolute; top: 3px; right: 3px; width: 21px; height: 21px; border-radius: 50%;
+    background: rgba(17,19,21,.74); border: 0; color: #fff; font-size: 11px; line-height: 1; padding: 0;
+  }
+  .rp-add { display: flex; gap: 7px; margin-top: 9px; }
+  .rp-file {
+    flex: 1 1 0; display: block; text-align: center; padding: 13px 8px; border-radius: 11px;
+    background: var(--ink); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 0;
+  }
+  .rp-file.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .rp-row { display: flex; gap: 7px; }
+  .rp-in {
+    flex: 1 1 0; min-width: 0; padding: 12px 11px; border: 1px solid var(--line); border-radius: 11px;
+    background: #fff; color: var(--ink); font-family: inherit; font-size: 13px; letter-spacing: 0;
+  }
+  .rp-in::placeholder { color: #AEB4BC; font-weight: 500; }
+  .rp-in:focus { outline: none; border-color: var(--ink); }
+  .rp-pin { flex: 0 0 106px; width: 106px; text-align: center; font-family: var(--mono); font-size: 14px; letter-spacing: .14em; }
+  .rp-pin::placeholder { font-family: var(--sans); font-size: 11.5px; font-weight: 600; letter-spacing: 0; }
+  .rp-checkline { margin-top: 11px; }
+  .rp-pinline { display: flex; align-items: center; gap: 9px; margin-top: 8px; }
+  .rp-pinline span { font-size: 10.5px; font-weight: 600; color: var(--dim); letter-spacing: 0; }
+  .rp-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .rp-check input { width: 16px; height: 16px; margin: 0; accent-color: #111315; }
+  .rp-check span { font-size: 12px; font-weight: 700; color: var(--mid); letter-spacing: 0; }
+  .rp-err { margin-top: 9px; font-size: 11px; font-weight: 700; color: #B4291F; letter-spacing: 0; }
+  .rp-err:empty { display: none; }
+  .rp-send {
+    width: 100%; margin-top: 12px; padding: 17px 14px; border: 0; border-radius: 13px;
+    background: var(--ink); color: #fff; font-size: 15px; font-weight: 800; letter-spacing: 0;
+  }
+  .rp-send:disabled { opacity: .5; }
+  .rp-note { margin-top: 11px; font-size: 10.5px; line-height: 1.65; color: var(--dim); text-align: center; letter-spacing: 0; }
+  .rp-note a { color: var(--ink); font-weight: 800; text-decoration: none; }
+  .rp-done { padding: 40px 8px 16px; text-align: center; }
+  .rp-done .ic { width: 66px; height: 66px; margin: 0 auto 16px; border-radius: 50%; background: var(--bg2); display: grid; place-items: center; font-size: 28px; }
+  .rp-done .t { font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: 0; }
+  .rp-done .d { margin-top: 10px; font-size: 12.5px; line-height: 1.75; color: var(--sub); letter-spacing: 0; word-break: keep-all; }
+  .rp-done .btns { display: flex; gap: 7px; margin-top: 22px; }
+  .rp-done .btns button, .rp-done .btns a {
+    flex: 1 1 0; padding: 15px 8px; border-radius: 12px; border: 1px solid var(--line);
+    background: #fff; color: var(--ink); font-size: 13px; font-weight: 800; letter-spacing: 0;
+    text-align: center; text-decoration: none;
+  }
+  .rp-done .btns .go { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  /* 사진 크게 보기 */
+  .lb { position: fixed; inset: 0; z-index: 900; display: none; place-items: center; background: rgba(8,9,10,.93); padding: 18px; }
+  .lb.on { display: grid; }
+  .lb img { max-width: 100%; max-height: 100%; border-radius: 10px; display: block; }
+
+  /* 사장님 화면 — 수리·견적 문의 카드 */
+  .ad-repair { margin-top: 8px; padding: 10px; border-radius: 10px; background: var(--amber-bg); border: 1px solid #EFE0C4; }
+  .ad-repair .tp { font-size: 10px; font-weight: 800; color: var(--amber); letter-spacing: 0; }
+  .ad-repair .sx { margin-top: 4px; font-size: 12px; color: var(--ink2); line-height: 1.55; letter-spacing: 0; word-break: keep-all; }
+  .ad-photos { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .ad-photos button { width: 64px; height: 64px; padding: 0; border-radius: 9px; overflow: hidden; border: 1px solid var(--line); background: var(--bg2); }
+  .ad-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   /* ── 하단 ── */
   .foot { margin: 26px 15px 0; padding: 18px 0 calc(26px + env(safe-area-inset-bottom)); text-align: center; border-top: 1px solid var(--hair); }
@@ -550,24 +703,24 @@
     font-size: 10px; font-weight: 800; letter-spacing: 0;
   }
 
-  .adm-tabs { display: flex; gap: 3px; margin: 12px 15px 0; padding: 3px; border-radius: 11px; background: var(--bg2); }
+  .adm-tabs { display: flex; gap: 3px; margin: 12px 14px 0; padding: 3px; border-radius: 11px; background: var(--bg2); }
   .adm-tab {
-    flex: 1 1 0; padding: 8px 4px; border: 0; border-radius: 9px; background: transparent;
-    color: var(--sub); font-size: 11.5px; font-weight: 700; letter-spacing: 0;
+    flex: 1 1 0; padding: 11px 4px; border: 0; border-radius: 9px; background: transparent;
+    color: var(--sub); font-size: 12.5px; font-weight: 700; letter-spacing: 0;
   }
   .adm-tab.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(17,19,21,.1); }
-  .adm-panel { display: none; padding: 13px 15px 0; }
+  .adm-panel { display: none; padding: 13px 14px 0; }
   .adm-panel.on { display: block; }
 
-  .card { border: 1px solid var(--line); border-radius: 12px; padding: 13px; background: #fff; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fff; }
   .card + .card { margin-top: 9px; }
   .card h4 { margin: 0 0 10px; font-size: 12.5px; font-weight: 800; color: var(--ink); letter-spacing: 0; }
   .f-field { margin-top: 10px; }
   .f-field:first-of-type { margin-top: 0; }
   .f-label { display: block; margin-bottom: 5px; font-size: 10px; font-weight: 700; color: var(--sub); letter-spacing: 0; }
   .f-in, .f-area {
-    width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px;
-    background: #fff; color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 500; letter-spacing: 0;
+    width: 100%; padding: 11px 11px; border: 1px solid var(--line); border-radius: 10px;
+    background: #fff; color: var(--ink); font-family: inherit; font-size: 13.5px; font-weight: 500; letter-spacing: 0;
   }
   .f-area { min-height: 70px; resize: vertical; line-height: 1.55; }
   .f-in:focus, .f-area:focus { outline: none; border-color: var(--ink); }
@@ -575,8 +728,8 @@
   .f-row > .f-field { flex: 1 1 0; min-width: 0; margin-top: 10px; }
   .f-chips { display: flex; flex-wrap: wrap; gap: 5px; }
   .f-chip {
-    padding: 6px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--line);
-    color: var(--mid); font-size: 11px; font-weight: 700; letter-spacing: 0;
+    padding: 8px 12px; border-radius: 8px; background: #fff; border: 1px solid var(--line);
+    color: var(--mid); font-size: 11.5px; font-weight: 700; letter-spacing: 0;
   }
   .f-chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
   .f-photos { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -663,12 +816,13 @@
   <div class="shop" id="shop">
     <header class="hd">
       <div class="hd-row">
-        <div class="hd-logo ci-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="3.2"/><g fill="currentColor"><circle cx="32" cy="12.6" r="1.35"/><circle cx="45.7" cy="18.3" r="1.35"/><circle cx="51.4" cy="32" r="1.35"/><circle cx="45.7" cy="45.7" r="1.35"/><circle cx="32" cy="51.4" r="1.35"/><circle cx="18.3" cy="45.7" r="1.35"/><circle cx="12.6" cy="32" r="1.35"/><circle cx="18.3" cy="18.3" r="1.35"/></g><text x="32" y="32.8" text-anchor="middle" dominant-baseline="middle" font-family="'Barlow Condensed','Pretendard',Arial,sans-serif" font-size="21" font-weight="800" letter-spacing="0.3" fill="currentColor">90</text><path d="M55.4 16.6 A27.4 27.4 0 0 1 55.4 47.4" fill="none" stroke="#E11D48" stroke-width="6" stroke-linecap="round"/></svg></div>
+        <button class="hd-logo ci-mark" type="button" onclick="backToGate()" aria-label="첫 화면(입장 게이트)으로 돌아가기"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="3.2"/><g fill="currentColor"><circle cx="32" cy="12.6" r="1.35"/><circle cx="45.7" cy="18.3" r="1.35"/><circle cx="51.4" cy="32" r="1.35"/><circle cx="45.7" cy="45.7" r="1.35"/><circle cx="32" cy="51.4" r="1.35"/><circle cx="18.3" cy="45.7" r="1.35"/><circle cx="12.6" cy="32" r="1.35"/><circle cx="18.3" cy="18.3" r="1.35"/></g><text x="32" y="32.8" text-anchor="middle" dominant-baseline="middle" font-family="'Barlow Condensed','Pretendard',Arial,sans-serif" font-size="21" font-weight="800" letter-spacing="0.3" fill="currentColor">90</text><path d="M55.4 16.6 A27.4 27.4 0 0 1 55.4 47.4" fill="none" stroke="#E11D48" stroke-width="6" stroke-linecap="round"/></svg></button>
         <div class="hd-id">
           <div class="hd-name">90 BIKE MOTORS</div>
           <div class="hd-sub">양산 평산동 · 24시 쇼룸</div>
         </div>
-        <a class="hd-call" href="tel:01079077707">📞 <b>010-7907-7707</b></a>
+        <button class="hd-ic" type="button" onclick="replayFilm()" aria-label="인트로 영상 다시 보기" title="인트로 영상 다시 보기">🎬</button>
+        <button class="hd-rp" type="button" onclick="openRepair()">🔧 수리·견적</button>
       </div>
       <div class="hd-notice">안내: 매장·타 채널 동시 게재로 방문 전 확인 부탁드립니다.</div>
       <div class="hd-filters" id="hdFilters"></div>
@@ -711,16 +865,14 @@
           <div class="dt-dots" id="dtDots"></div>
         </div>
         <div class="dt-body">
-          <div class="dt-brand" id="dtBrand"></div>
-          <div class="dt-line">
-            <h2 class="dt-model" id="dtModel"></h2>
-            <div class="dt-price" id="dtPrice"></div>
+          <div class="dt-info">
+            <div class="dt-info-row"><span>제조사:</span><b id="dtBrand"></b></div>
+            <div class="dt-info-row"><span>모델명:</span><b id="dtModel"></b></div>
+            <div class="dt-info-row price"><span>판매가:</span><b id="dtPrice"></b></div>
           </div>
           <div class="dt-owner" id="dtOwner"></div>
           <div class="dt-spec" id="dtSpec"></div>
           <div class="dt-memo" id="dtMemo"></div>
-          <a class="dt-ask" id="dtAsk" href="tel:01079077707">📞 전화 문의 <b>010-7907-7707</b></a>
-          <div class="dt-ask-sub">글 문의는 <b>아래 댓글</b>에 남겨 주세요 · 사장님이 직접 답글 답니다</div>
         </div>
 
         <section class="cmt">
@@ -733,7 +885,7 @@
           <div class="cform">
             <div class="cf-row">
               <input class="cf-in" id="cfName" type="text" maxlength="20" placeholder="이름" autocomplete="name" />
-              <input class="cf-in" id="cfPhone" type="tel" inputmode="tel" maxlength="13" placeholder="연락처 010-1234-5678" autocomplete="tel" />
+              <input class="cf-in" id="cfPhone" type="tel" inputmode="tel" maxlength="13" placeholder="연락처 (선택)" autocomplete="tel" />
             </div>
             <div class="cf-row2">
               <input class="cf-in" id="cfBody" type="text" maxlength="500" placeholder="시승·구매 문의를 댓글로 남겨 주세요" />
@@ -742,11 +894,18 @@
             <div class="cf-foot">
               <input class="cf-pin" id="cfPin" type="password" inputmode="numeric" maxlength="4" placeholder="비번 4자리" autocomplete="off" aria-label="댓글 비밀번호 4자리" />
               <label class="cf-secret" for="cfSecret">
-                <input type="checkbox" id="cfSecret" checked />
-                <span>🔒 비밀 댓글 <em>(사장님만 확인)</em></span>
+                <input type="checkbox" id="cfSecret" />
+                <span>🔒 비밀글로 남기시려면 체크하세요 <em>(사장님만 확인)</em></span>
               </label>
               <span class="cf-warn" id="cfWarn"></span>
             </div>
+          </div>
+
+          <!-- 최종 상담 — 댓글 맨 아래 -->
+          <div class="dt-phone">
+            <div class="dt-phone-lb">최종 상담</div>
+            <a class="dt-ask" id="dtAsk" href="tel:01079077707">📞 전화 문의 <b>010-7907-7707</b></a>
+            <div class="dt-ask-sub">급하시면 전화가 가장 빠릅니다 · 사장님이 직접 받습니다</div>
           </div>
         </section>
       </section>
@@ -822,6 +981,10 @@
               <button class="f-chip" type="button" data-v="대림" onclick="pickBrand('대림')">대림</button>
               <button class="f-chip" type="button" data-v="기타" onclick="pickBrand('기타')">기타</button>
             </div>
+          </div>
+          <div class="f-field" id="fBrandCustomWrap" style="display:none;">
+            <label class="f-label" for="fBrandCustom">브랜드 직접 입력</label>
+            <input class="f-in" id="fBrandCustom" type="text" maxlength="20" placeholder="예) BMW, 베스파, 할리" oninput="onBrandCustom()" />
           </div>
           <div class="f-field">
             <label class="f-label" for="fModel">모델명</label>
@@ -920,6 +1083,76 @@
 
 <div class="toast" id="toast"></div>
 
+<!-- ═══════════ 🔧 수리·견적 전용 화면 ═══════════ -->
+<div class="rp" id="rp" aria-hidden="true">
+  <div class="rp-hd">
+    <button class="rp-back" type="button" onclick="closeRepair()">← 뒤로</button>
+    <div class="rp-tt">🔧 수리·견적 문의<small>사진 찍어 보내면 사장님이 견적 답변드립니다</small></div>
+  </div>
+  <div class="rp-body" id="rpBody">
+    <div id="rpForm">
+      <div class="rp-card">
+        <span class="rp-lb">무엇을 도와드릴까요?</span>
+        <div class="rp-chips" id="rpTypes">
+          <button class="rp-chip on" type="button" data-v="수리·경정비" onclick="pickRepairType('수리·경정비')">🔧 수리·경정비</button>
+          <button class="rp-chip" type="button" data-v="사고·보험처리" onclick="pickRepairType('사고·보험처리')">🚑 사고·보험처리</button>
+          <button class="rp-chip" type="button" data-v="출장수리" onclick="pickRepairType('출장수리')">🛵 출장수리</button>
+          <button class="rp-chip" type="button" data-v="바이크 매입" onclick="pickRepairType('바이크 매입')">💰 바이크 매입</button>
+        </div>
+      </div>
+
+      <div class="rp-card">
+        <label class="rp-lb" for="rpSymptom">증상 · 원하는 작업</label>
+        <textarea class="rp-area" id="rpSymptom" maxlength="300" placeholder="예) 출근길에 앞브레이크에서 소리가 나고, 시동이 가끔 꺼집니다. 내일 오전에 맡기고 싶습니다."></textarea>
+      </div>
+
+      <div class="rp-card">
+        <span class="rp-lb">사진 (최대 3장 · 있으면 견적이 빨라집니다)</span>
+        <div class="rp-photos" id="rpPhotos"></div>
+        <div class="rp-add">
+          <label class="rp-file" for="rpCam">📷 바로 찍기</label>
+          <input id="rpCam" type="file" accept="image/*" capture="environment" style="display:none;" onchange="onRepairPhoto(event)" />
+          <label class="rp-file ghost" for="rpPick">🖼️ 앨범에서</label>
+          <input id="rpPick" type="file" accept="image/*" multiple style="display:none;" onchange="onRepairPhoto(event)" />
+        </div>
+      </div>
+
+      <div class="rp-card">
+        <span class="rp-lb">연락처</span>
+        <div class="rp-row">
+          <input class="rp-in" id="rpName" type="text" maxlength="20" placeholder="이름" autocomplete="name" />
+          <input class="rp-in" id="rpPhone" type="tel" inputmode="tel" maxlength="13" placeholder="연락처 (선택)" autocomplete="tel" />
+        </div>
+        <div class="rp-checkline">
+          <label class="rp-check" for="rpSecret">
+            <input type="checkbox" id="rpSecret" />
+            <span>🔒 비밀글로 남기시려면 체크하세요 (사장님만 확인)</span>
+          </label>
+        </div>
+        <div class="rp-pinline">
+          <input class="rp-in rp-pin" id="rpPin" type="password" inputmode="numeric" maxlength="4" placeholder="비번 4자리" autocomplete="off" aria-label="문의 비밀번호 4자리" />
+          <span>비밀글일 때만 필요해요</span>
+        </div>
+        <div class="rp-err" id="rpErr"></div>
+        <button class="rp-send" id="rpSend" type="button" onclick="sendRepair()">견적 문의 보내기</button>
+        <div class="rp-note">사장님이 확인하고 <b>댓글 관리</b>에서 답변드립니다 · 급하시면 <a href="tel:01079077707">📞 010-7907-7707</a></div>
+      </div>
+    </div>
+
+    <div class="rp-done" id="rpDone" style="display:none;">
+      <div class="ic">✅</div>
+      <div class="t">문의가 접수됐습니다</div>
+      <div class="d" id="rpDoneMsg"></div>
+      <div class="btns">
+        <a href="tel:01079077707">📞 바로 전화</a>
+        <button class="go" type="button" onclick="closeRepair()">쇼룸으로 돌아가기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lb" id="lb" onclick="closeLightbox()"><img id="lbImg" src="" alt="첨부 사진 크게 보기" /></div>
+
 <!-- ═══════════ 1. 입장 게이트 ═══════════ -->
 <div class="gate" id="gate">
   <div class="gate-in">
@@ -947,7 +1180,7 @@
   </div>
 
   <div class="cine-film" id="cineFilm">
-    <video class="cine-video" id="cineVideo" src="90bike-intro.mp4" playsinline webkit-playsinline preload="metadata" poster="90bike-sign.jpg"></video>
+    <video class="cine-video" id="cineVideo" src="90bike-intro.mp4" playsinline webkit-playsinline preload="auto"></video>
     <div class="cine-loading" id="cineLoading"><span></span></div>
     <button class="cine-skip hidden" type="button" id="cineSkip" onclick="skipFilm()">SKIP <span class="chev">›</span></button>
   </div>
@@ -982,6 +1215,22 @@ const SHOP = window.SHOP = {
 };
 let pinFails = 0, pinLockUntil = 0, pinLockTimer = null;
 let toastTimer = null;
+let RESUME_DETAIL = '';   /* 새로고침 뒤 돌아갈 상세 매물 id */
+
+/* ── 보던 화면 기억(멀티태스킹 복귀) ─────────────────────────────────
+   카톡·카메라·앨범을 다녀오며 브라우저가 새로고침되어도 첫 게이트로
+   돌아가지 않고 직전 화면(shop / detail:<id> / repair / admin)으로 돌아간다. */
+const VIEW_KEY = 'shop_view';
+function saveView(v) { try { sessionStorage.setItem(VIEW_KEY, String(v || '')); } catch (e) {} }
+function readView() { try { return String(sessionStorage.getItem(VIEW_KEY) || ''); } catch (e) { return ''; } }
+
+/* 상단 고정 헤더의 실제 높이를 재서 상세 「← 뒤로」 바의 고정 위치를 맞춘다 */
+function syncHdHeight() {
+  const hd = document.querySelector('.hd');
+  if (!hd) return;
+  const h = Math.round(hd.getBoundingClientRect().height);
+  if (h > 0) document.documentElement.style.setProperty('--hdh', h + 'px');
+}
 
 function $(id) { return document.getElementById(id); }
 function escHtml(s) {
@@ -1061,6 +1310,11 @@ function applyShopState(shop) {
     else closeDetail();
   }
   renderShop();
+  /* 새로고침 전에 보던 상세가 있으면, 매물이 도착하는 순간 그 화면으로 복귀 */
+  if (RESUME_DETAIL && !SHOP.detail) {
+    const want = RESUME_DETAIL;
+    if (openDetailById(want)) RESUME_DETAIL = '';
+  }
 }
 
 async function refreshShop() {
@@ -1117,7 +1371,11 @@ function cardHtml(b) {
       '<span class="badge sale">' + escHtml(b.sale_type) + '</span>' +
       (owner ? '<span class="badge owner">🏷️ 주인: ' + escHtml(owner) + '</span>' : '') +
     '</div>' +
-    '<div class="tt-plate"><span class="nm">' + escHtml(b.model) + '</span><span class="pr">' + escHtml(priceText(b)) + '</span></div>' +
+    '<div class="tt-plate"><div class="tt-specs">' +
+      '<div class="tt-spec"><span>제조사:</span><b>' + escHtml(b.brand || '-') + '</b></div>' +
+      '<div class="tt-spec"><span>모델명:</span><b>' + escHtml(b.model || '-') + '</b></div>' +
+      '<div class="tt-spec price"><span>판매가:</span><b>' + escHtml(priceText(b)) + '</b></div>' +
+    '</div></div>' +
     '</article>';
 }
 
@@ -1157,12 +1415,14 @@ function updateTurntable(dragDx) {
   if (!ring) return;
   const n = Number(ring.dataset.n || 1);
   const cards = Array.prototype.slice.call(ring.querySelectorAll('.tt-card'));
-  const pos = SHOP.idx - (dragDx || 0) / 130;
+  /* 카드가 커진 만큼 옆 카드 간격도 카드 폭에 맞춰 함께 키운다 */
+  const step = Math.max(150, Math.round((cards[0] ? cards[0].offsetWidth : 300) * 0.70));
+  const pos = SHOP.idx - (dragDx || 0) / (step * 0.74);
   cards.forEach((el, i) => {
     const d = ringShift(i, pos, n);
     const ad = Math.abs(d);
     const hidden = ad > 1.55;
-    const x = d * 176;
+    const x = d * step;
     const z = -ad * 140;
     el.style.transition = dragDx ? 'none' : '';
     el.style.transform = 'translateX(' + x.toFixed(1) + 'px) translateZ(' + z.toFixed(1) + 'px) rotateY(' +
@@ -1253,13 +1513,39 @@ function openDetail() {
   const rows = shopRows();
   const b = rows[SHOP.idx];
   if (!b) return;
+  openDetailBike(b);
+}
+
+function openDetailBike(b) {
   SHOP.detail = b;
   SHOP.slide = 0;
   renderDetail(b);
   $('ttWrap').classList.add('tt-off');
   $('dt').classList.add('on');
   document.body.classList.add('in-detail');
+  syncHdHeight();
   window.scrollTo({ top: 0, behavior: 'auto' });
+  saveView('detail:' + b.id);
+}
+
+/* id 로 상세 열기 — 새로고침 복귀·공유 링크용 */
+function openDetailById(id) {
+  const bike = (SHOP.bikes || []).filter(x => String(x.id) === String(id))[0];
+  if (!bike) return false;
+  let rows = shopRows();
+  let i = rows.map(x => String(x.id)).indexOf(String(id));
+  if (i < 0) {
+    SHOP.filter = '전체';
+    renderFilters();
+    buildTurntable();
+    rows = shopRows();
+    i = rows.map(x => String(x.id)).indexOf(String(id));
+  }
+  if (i < 0) return false;
+  SHOP.idx = i;
+  updateTurntable(0);
+  openDetailBike(bike);
+  return true;
 }
 
 function closeDetail() {
@@ -1267,7 +1553,9 @@ function closeDetail() {
   $('dt').classList.remove('on');
   $('ttWrap').classList.remove('tt-off');
   document.body.classList.remove('in-detail');
+  syncHdHeight();
   window.scrollTo({ top: 0, behavior: 'auto' });
+  saveView('shop');
 }
 
 function renderDetail(b) {
@@ -1533,11 +1821,11 @@ async function sendComment() {
   const fail = msg => { warnEl.textContent = msg; };
   warnEl.textContent = '';
   if (body.length < 2) return fail('두 글자 이상 적어 주세요');
-  if (digits.length < 9 || digits.length > 11) return fail('연락처를 확인해 주세요');
+  if (digits && (digits.length < 9 || digits.length > 11)) return fail('연락처를 확인해 주세요');
   const pinEl = $('cfPin');
   const editPin = (pinEl ? pinEl.value : '').replace(/\D/g, '');
   const isSecret = !!$('cfSecret').checked;
-  if (isSecret && editPin.length !== 4) return fail('비밀 댓글은 비밀번호 4자리를 넣어 주세요');
+  if (isSecret && editPin.length !== 4) return fail('비밀글은 비밀번호 4자리를 넣어 주세요');
 
   btn.disabled = true;
   btn.textContent = '…';
@@ -1568,6 +1856,152 @@ async function sendComment() {
     btn.disabled = false;
     btn.textContent = '등록';
   }
+}
+
+/* ═══════════════════════ 🔧 수리·견적 문의 ═══════════════════════
+   손님이 구분·증상·사진(3장)을 보내면 shop_inquiries 에 한 줄로 저장한다.
+   DB 스키마를 바꾸지 않고 호환을 지키려고
+   bike_id 는 비우고 bike_title 에 구분을, content 앞에 [REPAIR] 표지를 붙인 JSON
+   (구분·증상·사진)을 담는다. 사장님 「댓글 관리」가 이 표지를 보고 카드로 풀어 보여 준다. */
+const REPAIR_TAG = '[REPAIR]';
+const REPAIR_TYPES = ['수리·경정비', '사고·보험처리', '출장수리', '바이크 매입'];
+const REPAIR = { type: REPAIR_TYPES[0], photos: [] };
+
+function pickRepairType(v) {
+  REPAIR.type = v;
+  document.querySelectorAll('#rpTypes .rp-chip').forEach(function (c) {
+    c.classList.toggle('on', c.dataset.v === v);
+  });
+}
+
+function renderRepairPhotos() {
+  const box = $('rpPhotos');
+  if (!box) return;
+  let html = REPAIR.photos.map(function (d, i) {
+    return '<div class="rp-thumb"><img src="' + d + '" alt="첨부 사진 ' + (i + 1) + '" />' +
+      '<button class="rmv" type="button" onclick="removeRepairPhoto(' + i + ')" aria-label="사진 빼기">✕</button></div>';
+  }).join('');
+  for (let i = REPAIR.photos.length; i < 3; i++) html += '<div class="rp-thumb">사진<br/>' + (i + 1) + '</div>';
+  box.innerHTML = html;
+}
+
+function removeRepairPhoto(i) {
+  REPAIR.photos.splice(i, 1);
+  renderRepairPhotos();
+}
+
+async function onRepairPhoto(ev) {
+  const files = Array.prototype.slice.call(ev.target.files || []);
+  ev.target.value = '';
+  if (!files.length) return;
+  const room = 3 - REPAIR.photos.length;
+  if (room <= 0) { toast('사진은 최대 3장까지 보낼 수 있어요.', true); return; }
+  const picked = files.slice(0, room);
+  for (let i = 0; i < picked.length; i++) {
+    try { REPAIR.photos.push(await compressPhoto(picked[i])); } catch (e) {}
+  }
+  renderRepairPhotos();
+  if (files.length > room) toast('사진은 3장까지만 담았습니다.', true);
+}
+
+function openRepair() {
+  const el = $('rp');
+  if (!el) return;
+  $('rpDone').style.display = 'none';
+  $('rpForm').style.display = 'block';
+  el.classList.add('open');
+  el.setAttribute('aria-hidden', 'false');
+  document.documentElement.style.overflow = 'hidden';
+  $('rpBody').scrollTop = 0;
+  renderRepairPhotos();
+  saveView('repair');
+}
+
+function closeRepair(silent) {
+  const el = $('rp');
+  if (!el) return;
+  el.classList.remove('open');
+  el.setAttribute('aria-hidden', 'true');
+  document.documentElement.style.overflow = '';
+  if (!silent) saveView(SHOP.detail ? 'detail:' + SHOP.detail.id : 'shop');
+}
+
+async function sendRepair() {
+  const errEl = $('rpErr'), btn = $('rpSend');
+  const symptomEl = $('rpSymptom'), nameEl = $('rpName'), phoneEl = $('rpPhone'), pinEl = $('rpPin');
+  const symptom = (symptomEl.value || '').trim();
+  const name = (nameEl.value || '').trim();
+  const digits = (phoneEl.value || '').replace(/\D/g, '');
+  const pin = (pinEl.value || '').replace(/\D/g, '');
+  const isSecret = !!$('rpSecret').checked;
+  errEl.textContent = '';
+  if (symptom.length < 2) { errEl.textContent = '증상이나 원하는 작업을 두 글자 이상 적어 주세요.'; return; }
+  if (digits && (digits.length < 9 || digits.length > 11)) { errEl.textContent = '연락처를 정확히 적어 주세요 (예: 010-1234-5678).'; return; }
+  if (isSecret && pin.length !== 4) { errEl.textContent = '비밀글은 비밀번호 4자리를 넣어 주세요.'; return; }
+
+  const content = REPAIR_TAG + JSON.stringify({
+    type: REPAIR.type, symptom: symptom, photos: REPAIR.photos.slice()
+  });
+  btn.disabled = true;
+  btn.textContent = '보내는 중…';
+  try {
+    const res = await fetch('api/shop/inquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        bike_id: null,
+        bike_title: '🔧 수리·견적 · ' + REPAIR.type,
+        writer: name || '방문자',
+        phone: digits,
+        content: content,
+        is_secret: isSecret,
+        edit_pin: pin
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || '문의를 보내지 못했어요.');
+    $('rpDoneMsg').innerHTML = '<b>' + escHtml(REPAIR.type) + '</b> 문의가 접수됐습니다.' +
+      (REPAIR.photos.length ? ' 사진 ' + REPAIR.photos.length + '장도 함께 전달했습니다.' : '') +
+      '<br />사장님이 확인하고 <b>댓글(답글)</b>로 견적을 남겨 드립니다.';
+    $('rpForm').style.display = 'none';
+    $('rpDone').style.display = 'block';
+    $('rpBody').scrollTop = 0;
+    REPAIR.photos = [];
+    symptomEl.value = ''; nameEl.value = ''; phoneEl.value = ''; pinEl.value = '';
+  } catch (e) {
+    errEl.textContent = e.message || '잠시 뒤 다시 시도해 주세요.';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '견적 문의 보내기';
+  }
+}
+
+/* 사장님 화면에서 수리·견적 문의 풀어 보기 */
+function parseRepairContent(content) {
+  const s = String(content || '');
+  if (s.indexOf(REPAIR_TAG) !== 0) return null;
+  try {
+    const o = JSON.parse(s.slice(REPAIR_TAG.length));
+    if (!o || typeof o !== 'object') return null;
+    return {
+      type: String(o.type || '수리·견적'),
+      symptom: String(o.symptom || ''),
+      photos: Array.isArray(o.photos) ? o.photos.filter(function (x) { return typeof x === 'string' && x; }) : []
+    };
+  } catch (e) { return null; }
+}
+
+function openLightbox(inqId, i) {
+  const q = ((SHOP.admin && SHOP.admin.inquiries) || []).filter(function (x) { return String(x.id) === String(inqId); })[0];
+  const rp = q ? parseRepairContent(q.content) : null;
+  if (!rp || !rp.photos[i]) return;
+  $('lbImg').src = rp.photos[i];
+  $('lb').classList.add('on');
+}
+
+function closeLightbox() {
+  $('lb').classList.remove('on');
+  $('lbImg').src = '';
 }
 
 /* ─────────────────────────── 사장님 관리 ─────────────────────────── */
@@ -1613,13 +2047,15 @@ function openAdmin() {
   document.documentElement.style.overflow = 'hidden';
   $('admBody').scrollTop = 0;
   if (SHOP.pin) adminEnter(); else showPinScreen();
+  saveView('admin');
 }
 
-function closeAdmin() {
+function closeAdmin(silent) {
   const layer = $('adm');
   if (!layer) return;
   layer.classList.remove('open');
   document.documentElement.style.overflow = '';
+  if (!silent) saveView(SHOP.detail ? 'detail:' + SHOP.detail.id : 'shop');
 }
 
 function showPinScreen() {
@@ -1816,6 +2252,19 @@ function renderAdminInquiries() {
     const tel = (q.phone || '').replace(/\D/g, '');
     const open = !!SHOP.adminOpen[q.id];
     const hasReply = !!(q.reply_text || '').trim();
+    const rp = parseRepairContent(q.content);
+    const bodyHtml = rp
+      ? '<div class="ad-repair">' +
+          '<div class="tp">🔧 ' + escHtml(rp.type) + '</div>' +
+          (rp.symptom ? '<div class="sx">' + escHtml(rp.symptom) + '</div>' : '') +
+          (rp.photos.length
+            ? '<div class="ad-photos">' + rp.photos.map(function (p, i) {
+                return '<button type="button" onclick="openLightbox(' + q.id + ',' + i + ')">' +
+                  '<img src="' + p + '" alt="첨부 사진 ' + (i + 1) + '" /></button>';
+              }).join('') + '</div>'
+            : '') +
+        '</div>'
+      : '<div class="ad-body">' + escHtml(q.content || '') + '</div>';
     const replyBlock = hasReply
       ? '<div class="ad-reply"><div class="lbl">🏍️ 사장님 답글' + (q.replied_at ? ' · ' + escHtml(q.replied_at) : '') + '</div><div class="txt">' + escHtml(q.reply_text) + '</div></div>'
       : '';
@@ -1828,10 +2277,11 @@ function renderAdminInquiries() {
       '<div class="ad-row-top">' +
         '<span class="ad-row-name">' + escHtml(q.writer || '방문자') + '</span>' +
         (q.is_secret ? '<span class="ad-pill secret">🔒 비밀</span>' : '<span class="ad-pill st0">공개</span>') +
+        (rp ? '<span class="ad-pill secret">🔧 수리·견적</span>' : '') +
         '<span class="ad-meta" style="margin-left:auto;">' + escHtml(q.created_at || '') + '</span>' +
       '</div>' +
       '<div class="ad-meta">' + escHtml(q.bike_title || '매물 전체 문의') + '</div>' +
-      '<div class="ad-body">' + escHtml(q.content || '') + '</div>' +
+      bodyHtml +
       (tel ? '<a class="ad-phone" href="tel:' + tel + '">📞 ' + escHtml(q.phone) + '</a>' : '') +
       replyBlock + editor +
       '<div class="ad-btns">' +
@@ -1921,9 +2371,25 @@ function selectChip(containerId, value) {
   box.querySelectorAll('.f-chip').forEach(c => c.classList.toggle('on', c.dataset.v === value));
 }
 function pickSaleType(v) { SHOP.form.sale_type = v; selectChip('fSaleType', v); }
-function pickBrand(v) { SHOP.form.brand = v; selectChip('fBrand', v); }
 function pickDoc(v) { SHOP.form.doc_status = v; selectChip('fDoc', v); }
 function pickNewStatus(v) { SHOP.form.status = v; selectChip('fStatus', v); }
+
+/* 브랜드: 「기타」를 누르면 직접 입력칸이 열린다 (BMW·베스파·할리 등) */
+function pickBrand(v) {
+  SHOP.form.brand = v === '기타' ? '' : v;
+  selectChip('fBrand', v);
+  const wrap = $('fBrandCustomWrap'), inp = $('fBrandCustom');
+  const custom = v === '기타';
+  if (wrap) wrap.style.display = custom ? 'block' : 'none';
+  if (inp) {
+    if (!custom) inp.value = '';
+    else { try { inp.focus(); } catch (e) {} }
+  }
+}
+function onBrandCustom() {
+  const inp = $('fBrandCustom');
+  if (inp) SHOP.form.brand = (inp.value || '').trim();
+}
 
 function compressPhoto(file) {
   return new Promise((resolve, reject) => {
@@ -2062,6 +2528,9 @@ function resetBikeForm() {
   SHOP.form.photos = [];
   clearExtraChips('fBrand');
   clearExtraChips('fDoc');
+  const bWrap = $('fBrandCustomWrap'), bInp = $('fBrandCustom');
+  if (bWrap) bWrap.style.display = 'none';
+  if (bInp) bInp.value = '';
   selectChip('fSaleType', '중고');
   selectChip('fBrand', '');
   selectChip('fDoc', '폐지완료');
@@ -2108,16 +2577,25 @@ async function adminEditBike(id) {
   $('fMemo').value = bike.memo || '';
 
   SHOP.form.sale_type = bike.sale_type === '신차' ? '신차' : '중고';
-  SHOP.form.brand = bike.brand || '';
+  const KNOWN_BRANDS = ['혼다', '야마하', 'SYM', '스즈키', '대림'];
+  const bikeBrand = bike.brand || '';
+  const knownBrand = KNOWN_BRANDS.indexOf(bikeBrand) >= 0;
+  SHOP.form.brand = knownBrand ? bikeBrand : '';
   SHOP.form.doc_status = bike.doc_status || '폐지완료';
   SHOP.form.status = ['판매중', '예약중', '판매완료'].indexOf(bike.status) >= 0 ? bike.status : '판매중';
 
-  ensureChip('fBrand', SHOP.form.brand, 'pickBrand');
   ensureChip('fDoc', SHOP.form.doc_status, 'pickDoc');
   selectChip('fSaleType', SHOP.form.sale_type);
-  selectChip('fBrand', SHOP.form.brand);
+  selectChip('fBrand', knownBrand ? bikeBrand : '기타');
   selectChip('fDoc', SHOP.form.doc_status);
   selectChip('fStatus', SHOP.form.status);
+  /* 등록해 둔 브랜드가 칩에 없으면 「기타 + 직접 입력」으로 되살린다 */
+  const bWrap = $('fBrandCustomWrap'), bInp = $('fBrandCustom');
+  if (!knownBrand && bikeBrand) {
+    if (bWrap) bWrap.style.display = 'block';
+    if (bInp) bInp.value = bikeBrand;
+    SHOP.form.brand = bikeBrand;
+  }
 
   SHOP.form.photos = photos.slice(0, 4);
   setEditBanner();
@@ -2141,7 +2619,10 @@ async function adminSaveBike() {
   const mileage = $('fMileage').value === '' ? NaN : Number($('fMileage').value);
   const price = Number($('fPrice').value || 0);
   const memo = ($('fMemo').value || '').trim();
-  if (!SHOP.form.brand) return fail('브랜드를 골라 주세요.');
+  const editing = SHOP.edit;
+  const customShown = $('fBrandCustomWrap').style.display !== 'none';
+  const brand = customShown ? ($('fBrandCustom').value || '').trim() : (SHOP.form.brand || '');
+  if (!brand) return fail(customShown ? '브랜드를 직접 적어 주세요 (예: BMW).' : '브랜드를 골라 주세요.');
   if (!model) return fail('모델명을 적어 주세요.');
   if (!(year >= 1980 && year <= 2035)) return fail('연식을 4자리로 적어 주세요 (예: 2023).');
   if (!(cc >= 1)) return fail('배기량(cc)을 적어 주세요.');
@@ -2150,14 +2631,13 @@ async function adminSaveBike() {
 
   const photos = SHOP.form.photos;
   const photoField = photos.length > 1 ? JSON.stringify(photos) : (photos[0] || '');
-  const editing = SHOP.edit;
 
   btn.disabled = true;
   btn.textContent = editing ? '저장 중…' : '올리는 중…';
   try {
     const payload = {
       sale_type: SHOP.form.sale_type,
-      brand: SHOP.form.brand,
+      brand: brand,
       model: model,
       year: year, cc: cc, mileage: mileage, price: price,
       doc_status: SHOP.form.doc_status,
@@ -2217,6 +2697,7 @@ function enterFilm() {
   clearTimeout(filmWatchdog);
   if (endEl) endEl.classList.remove('show');
   if (filmEl) { filmEl.classList.remove('gone'); filmEl.style.opacity = ''; }
+  if (videoEl) videoEl.classList.remove('on');   /* 재생 전까지는 검은 화면만 — 간판 사진 깜박임 방지 */
   cineEl.classList.add('on');
   cineEl.setAttribute('aria-hidden', 'false');
   document.documentElement.style.overflow = 'hidden';
@@ -2306,11 +2787,48 @@ function skipFilm() {
 
 function showRoom() {
   if (!SHOP.bikes.length) applyShopState(null);
+  saveView(SHOP.detail ? 'detail:' + SHOP.detail.id : 'shop');
+}
+
+/* 좌측 상단 90 로고 → 첫 입장 게이트로 복귀 */
+function backToGate() {
+  closeRepair(true);
+  closeAdmin(true);
+  if (SHOP.detail) {
+    SHOP.detail = null;
+    $('dt').classList.remove('on');
+    $('ttWrap').classList.remove('tt-off');
+    document.body.classList.remove('in-detail');
+  }
+  if (videoEl) { try { videoEl.pause(); } catch (e) {} videoEl.classList.remove('on'); }
+  if (endEl) endEl.classList.remove('show');
+  if (filmEl) filmEl.classList.remove('gone');
+  if (cineEl) { cineEl.classList.remove('on'); cineEl.setAttribute('aria-hidden', 'true'); }
+  document.documentElement.style.overflow = '';
+  document.body.style.overflow = '';
+  if (gateEl) gateEl.classList.remove('hide');
+  syncHdHeight();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  saveView('gate');
+}
+
+/* 🎬 인트로 영상 다시 보기 */
+function replayFilm() {
+  closeRepair(true);
+  if (SHOP.detail) {
+    SHOP.detail = null;
+    $('dt').classList.remove('on');
+    $('ttWrap').classList.remove('tt-off');
+    document.body.classList.remove('in-detail');
+  }
+  blobTried = false;
+  enterFilm();
 }
 
 if (videoEl) {
   videoEl.addEventListener('playing', function () {
     filmStarted = true;
+    videoEl.classList.add('on');
     if (loadEl) loadEl.classList.remove('on');
     if (!revealStarted && skipEl) skipEl.classList.remove('hidden');
   });
@@ -2331,12 +2849,29 @@ if (videoEl) {
 
 /* ─────────────────────────── 시작 ─────────────────────────── */
 (function boot() {
+  const view = readView();
   const d = window.initialData;
   if (d && d.shop && Array.isArray(d.shop.bikes)) applyShopState(d.shop);
   else applyShopState(null);
   setVideoSource();
-  refreshShop();
   renderFormPhotos();
+  renderRepairPhotos();
+
+  /* 멀티태스킹 복귀 — 보던 화면이 있으면 첫 게이트로 되돌리지 않는다 */
+  if (document.documentElement.hasAttribute('data-resume')) {
+    document.documentElement.removeAttribute('data-resume');
+  }
+  if (view && view !== 'gate') {
+    if (gateEl) gateEl.classList.add('hide');
+    if (view.indexOf('detail:') === 0) RESUME_DETAIL = view.slice(7);
+    else if (view === 'repair') openRepair();
+    else if (view === 'admin') openAdmin();
+  }
+
+  refreshShop();
+  syncHdHeight();
+  window.addEventListener('resize', syncHdHeight);
+  window.addEventListener('orientationchange', function () { setTimeout(syncHdHeight, 150); });
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible' && !cineEl.classList.contains('on')) refreshShop();
   });

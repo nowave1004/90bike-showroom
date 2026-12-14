@@ -124,7 +124,9 @@
   /* ─────────────── 댓글(공개) ─────────────── */
   function shapePublicInquiry(row, masked) {
     var secret = !!row.is_secret;
-    var locked = masked || secret;
+    /* 수리·견적 문의는 공개 화면에 내용을 내보내지 않는다 */
+    var repair = String(row.content || '').indexOf('[REPAIR]') === 0;
+    var locked = masked || secret || repair;
     return {
       id: row.id,
       bike_id: row.bike_id,
@@ -132,7 +134,6 @@
       writer: row.writer || row.writer_name || '방문자',
       is_secret: secret,
       content: locked ? SECRET_MASK : String(row.content || ''),
-      phone: locked ? '' : maskPhone(row.phone),
       reply_text: locked ? '' : String(row.reply_text || ''),
       replied_at: (locked || !row.reply_text) ? '' : kst(row.replied_at),
       created_at: kst(row.created_at)
@@ -144,7 +145,8 @@
     return sb('public_shop_inquiries?select=id,bike_id,bike_title,writer,is_secret,content,reply_text,replied_at,created_at' +
       '&shop_id=eq.' + SHOP_ID + '&order=created_at.desc&limit=60')
       .then(function (rows) {
-        return (rows || []).map(function (r) { return shapePublicInquiry(r, true); });
+        /* 공개 뷰는 비밀 댓글 본문을 이미 가려서 준다. 전부 잠그면 일반 댓글까지 비밀로 보인다. */
+        return (rows || []).map(function (r) { return shapePublicInquiry(r); });
       })
       .catch(function () {
         var open = sb('shop_inquiries?select=id,bike_id,bike_title,writer_name,is_secret,content,reply_text,replied_at,created_at' +
@@ -154,8 +156,8 @@
         return Promise.all([open.catch(function () { return []; }), locked.catch(function () { return []; })])
           .then(function (both) {
             var merged = [].concat(
-              (both[0] || []).map(function (r) { return shapePublicInquiry(r, false); }),
-              (both[1] || []).map(function (r) { return shapePublicInquiry(r, true); })
+              (both[0] || []).map(function (r) { return shapePublicInquiry(r); }),
+              (both[1] || []).map(function (r) { return shapePublicInquiry(r); })
             );
             merged.sort(function (a, b) { return String(b.created_at).localeCompare(String(a.created_at)); });
             return merged.slice(0, 60);
@@ -239,21 +241,26 @@
   function createInquiry(body) {
     body = body || {};
     var content = String(body.content || '').trim();
+    var isRepair = content.indexOf('[REPAIR]') === 0;
     var digits = String(body.phone || '').replace(/\D/g, '');
     var pin = String(body.edit_pin || '').replace(/\D/g, '');
     if (content.length < 2) return pinError('댓글을 두 글자 이상 적어 주세요.');
-    if (content.length > 500) return pinError('500자까지만 남길 수 있어요.');
-    if (digits.length < 9 || digits.length > 11) return pinError('연락처를 정확히 남겨 주세요 (예: 010-1234-5678).');
+    if (!isRepair && content.length > 500) return pinError('500자까지만 남길 수 있어요.');
+    if (isRepair && content.length > 260000) return pinError('사진 용량이 너무 큽니다. 사진을 줄여 다시 보내 주세요.');
+    /* 연락처는 선택 — 비워 두어도 저장한다. 적었다면 형식만 확인한다 */
+    if (digits && (digits.length < 9 || digits.length > 11)) return pinError('연락처를 정확히 남겨 주세요 (예: 010-1234-5678).');
     if (pin && pin.length !== 4) return pinError('댓글 비밀번호는 숫자 4자리로 넣어 주세요.');
+    var rawBike = String(body.bike_id == null ? '' : body.bike_id);
+    var bikeId = /^\d+$/.test(rawBike) ? Number(rawBike) : null;
 
     var payload = {
       shop_id: SHOP_ID,
-      bike_id: body.bike_id || null,
+      bike_id: bikeId,
       bike_title: String(body.bike_title || '매물 전체 문의').slice(0, 80),
       writer_name: String(body.writer || '방문자').slice(0, 20) || '방문자',
       phone: digits,
       content: content,
-      is_secret: body.is_secret === undefined ? true : !!body.is_secret
+      is_secret: body.is_secret === undefined ? false : !!body.is_secret
     };
     if (pin) payload.edit_pin = pin;
 
@@ -569,21 +576,51 @@
     });
   }
 
-  /* 누끼 딴 오토바이를 어두운 스튜디오 벽 + 바닥 그림자 위에 합성 */
+  /* 누끼 딴 오토바이의 투명 여백을 잘라 낸 실체 영역(알파 기준)을 구한다.
+     이걸 쓰지 않으면 사진 위·아래 투명 여백 때문에 피사체가 공중에 뜬다. */
+  function trimBox(img) {
+    var w = img.naturalWidth || img.width || 0;
+    var h = img.naturalHeight || img.height || 0;
+    if (!(w > 0) || !(h > 0)) return { x: 0, y: 0, w: 1, h: 1 };
+    var c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    var g = c.getContext('2d');
+    if (!g) return { x: 0, y: 0, w: w, h: h };
+    g.drawImage(img, 0, 0);
+    var d;
+    try { d = g.getImageData(0, 0, w, h).data; } catch (e) { return { x: 0, y: 0, w: w, h: h }; }
+    var minX = w, minY = h, maxX = -1, maxY = -1;
+    for (var y = 0; y < h; y++) {
+      var row = y * w * 4;
+      for (var x = 0; x < w; x++) {
+        if (d[row + x * 4 + 3] > 14) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (maxX < 0) return { x: 0, y: 0, w: w, h: h };
+    return { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
+  }
+
+  /* 누끼 딴 오토바이를 어두운 스튜디오 벽 + 바닥 그림자 위에 합성.
+     투명 여백은 잘라 내고, 피사체 아래 끝을 바닥선에 딱 붙여(착지) 그린다. */
   function composeStudio(cutout) {
     return blobToImage(cutout).then(function (img) {
-      var W = 800, H = 560;
+      var W = 900, H = 630;
       var canvas = document.createElement('canvas');
       canvas.width = W; canvas.height = H;
       var g = canvas.getContext('2d');
       if (!g) throw new Error('canvas');
 
-      var floorY = Math.round(H * 0.845);
+      var floorY = Math.round(H * 0.865);
       var wall = g.createLinearGradient(0, 0, 0, H);
       wall.addColorStop(0, '#22262C');
       wall.addColorStop(0.42, '#171A1F');
-      wall.addColorStop(0.845, '#101216');
-      wall.addColorStop(0.85, '#0B0C0F');
+      wall.addColorStop(0.862, '#101216');
+      wall.addColorStop(0.866, '#0B0C0F');
       wall.addColorStop(1, '#070809');
       g.fillStyle = wall;
       g.fillRect(0, 0, W, H);
@@ -595,20 +632,23 @@
       g.fillStyle = glow;
       g.fillRect(0, 0, W, floorY);
 
-      var maxW = W * 0.9, maxH = floorY * 0.92;
-      var s = Math.min(maxW / img.width, maxH / img.height);
-      var dw = img.width * s, dh = img.height * s;
+      /* 투명 여백을 잘라 실체만 — 바닥에 딱 붙게 */
+      var box = trimBox(img);
+      var maxW = W * 0.92, maxH = floorY - H * 0.055;
+      var s = Math.min(maxW / box.w, maxH / box.h);
+      var dw = box.w * s, dh = box.h * s;
       var dx = (W - dw) / 2, dy = floorY - dh;
 
+      /* 바닥 그림자 — 피사체 폭에 맞춰 바닥선에 깔린다 */
       g.save();
-      try { g.filter = 'blur(22px)'; } catch (e) {}
-      g.fillStyle = 'rgba(0,0,0,0.62)';
+      try { g.filter = 'blur(20px)'; } catch (e) {}
+      g.fillStyle = 'rgba(0,0,0,0.66)';
       g.beginPath();
-      g.ellipse(W / 2, floorY - dh * 0.02, Math.max(40, dw * 0.40), Math.max(10, dh * 0.055), 0, 0, Math.PI * 2);
+      g.ellipse(W / 2, floorY - dh * 0.004, Math.max(40, dw * 0.44), Math.max(10, dh * 0.045), 0, 0, Math.PI * 2);
       g.fill();
       g.restore();
 
-      g.drawImage(img, dx, dy, dw, dh);
+      g.drawImage(img, box.x, box.y, box.w, box.h, dx, dy, dw, dh);
 
       var vign = g.createRadialGradient(W / 2, H * 0.45, H * 0.25, W / 2, H * 0.45, H * 0.95);
       vign.addColorStop(0, 'rgba(0,0,0,0)');
@@ -616,7 +656,29 @@
       g.fillStyle = vign;
       g.fillRect(0, 0, W, H);
 
-      return canvas.toDataURL('image/jpeg', 0.86);
+      return canvas.toDataURL('image/jpeg', 0.9);
+    });
+  }
+
+  /* 모델: 기본은 정밀 모델(isnet_fp16). 받기 실패하면 표준(isnet_quint8)으로 한 번 더
+     시도하고, 그 뒤 한동안은 이 세션에서 곧바로 표준 모델을 쓴다. */
+  var STUDIO_MODEL_KEY = 'shop_studio_model';
+  function studioModel() {
+    try { return sessionStorage.getItem(STUDIO_MODEL_KEY) === 'isnet_quint8' ? 'isnet_quint8' : 'isnet_fp16'; }
+    catch (e) { return 'isnet_fp16'; }
+  }
+  function setStudioModel(m) { try { sessionStorage.setItem(STUDIO_MODEL_KEY, m); } catch (e) {} }
+
+  function cutBackground(mod, blob, model, note) {
+    return mod.removeBackground(blob, {
+      model: model, publicPath: STUDIO_ASSETS, output: { format: 'image/png' }
+    }).catch(function (err) {
+      if (model !== 'isnet_fp16') throw err;
+      if (note) note.textContent = '정밀 모델을 받지 못해 표준 모델로 다시 시도합니다…';
+      setStudioModel('isnet_quint8');
+      return mod.removeBackground(blob, {
+        model: 'isnet_quint8', publicPath: STUDIO_ASSETS, output: { format: 'image/png' }
+      });
     });
   }
 
@@ -626,19 +688,15 @@
     if (studioBusy) return Promise.resolve(dataUrl);
     studioBusy = true;
     var note = document.getElementById('fStudioNote');
-    if (note) note.textContent = '✨ 스튜디오 배경으로 바꾸는 중… (처음 한 번은 AI 모델을 받아 30초쯤 걸립니다)';
+    if (note) note.textContent = '✨ 스튜디오 배경으로 바꾸는 중… (처음 한 번은 AI 모델을 받아 1분쯤 걸립니다)';
     return withTimeout(loadStudio().then(function (mod) {
       return nativeFetch(dataUrl).then(function (res) { return res.blob(); }).then(function (blob) {
-        return mod.removeBackground(blob, {
-          model: 'isnet_quint8',
-          publicPath: STUDIO_ASSETS,
-          output: { format: 'image/png' }
-        });
+        return cutBackground(mod, blob, studioModel(), note);
       }).then(composeStudio);
-    }), 150000).then(function (out) {
+    }), 240000).then(function (out) {
       studioBusy = false;
       studioTouched = true;
-      if (note) note.textContent = '✨ 스튜디오 배경으로 바꿨습니다 · 마음에 안 들면 ✕ 로 빼고 다시 고르세요';
+      if (note) note.textContent = '✨ 스튜디오 배경으로 바꿨습니다 · 피사체를 바닥에 붙였어요 · 마음에 안 들면 ✕ 로 빼고 다시 고르세요';
       if (typeof window.compressToLimit === 'function') {
         return window.compressToLimit(out, 42000).catch(function () { return out; });
       }
@@ -650,6 +708,8 @@
       return dataUrl;
     });
   }
+
+  window.__studioDebug = { trimBox: trimBox, compose: composeStudio, convert: studioConvert, model: studioModel };
 
   window.studioConvert = studioConvert;
   window.studioOne = function (index) {
